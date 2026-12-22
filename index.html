@@ -178,13 +178,15 @@ const isNum=t=>/^\d+$/.test(t)||has(VAL,t)||has(MULT,t);
 const tokVal=t=>/^\d+$/.test(t)?Number(t):VAL[t];
 
 const PAY=['واپس','جمع','ادا','دیے','دیئے','لوٹا','لوٹائے','کرائے','کرایا','کرائی','لوٹایا'];
-const DEBT=['ادھار','قرض','سودا','سودے','خریدا','لیا','لیے'];
+const DEBT=['ادھار','قرض','سودا','سودے','خریدا'];
+const PAY_STRONG=['واپس','جمع','ادا','وصول','وصولا','کرایا','کرائے','کرائی','لوٹایا','لوٹا','لوٹائے'];
+const GIVE=['دیے','دیئے','دیا'];
 const SPLIT=['نے','کو','سے'];
 const BOUND=['|','اور'];
 const UNITS=['کلو','کلوگرام','درجن','پاؤ','گرام','عدد'];
 const QBAL=['کتنا','کتنی','کتنے','بقایا'];
 const QFULL=['پورا','مکمل','تفصیل','سناؤ','سنا','بتاؤ','بتاو'];
-const STOP=['کے','کی','کا','لیے','لئے','لی','لیا','لیں','کیے','کیا','نے','کو','سے','ہیں','ہے','روپے','روپیہ','آج','کل','پرسوں','پہلے','دن','پچھلے','ہفتے','ہفتہ','ہوئی','ہوا','ہوئے','ہوں','کرو','بولو','ہیں',...PAY,...DEBT,...QBAL,...QFULL];
+const STOP=['مجھے','مجھ','ہمیں','ہم','دیا','دیے','دیئے','وصول','وصولا','کے','کی','کا','لیے','لئے','لی','لیا','لیں','کیے','کیا','نے','کو','سے','ہیں','ہے','روپے','روپیہ','آج','کل','پرسوں','پہلے','دن','پچھلے','ہفتے','ہفتہ','ہوئی','ہوا','ہوئے','ہوں','کرو','بولو','ہیں',...PAY,...DEBT,...QBAL,...QFULL];
 const ORD=['پہلا','دوسرا','تیسرا','چوتھا','پانچواں','چھٹا','ساتواں','آٹھواں','نواں','دسواں'];
 const YES=['ہاں','جی ہاں','ٹھیک','درست','صحیح','اوکے','اوک','ٹھیک ہے','بالکل'];
 const NO=['نہیں','غلط','منسوخ','رہنے دو','رہنے'];
@@ -219,13 +221,11 @@ function keyOffset(key){
   const a=Date.UTC(y,m-1,d), b=Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate());
   return Math.round((a-b)/864e5);
 }
+const MONTHS=['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
+/* Always a real date: "22 دسمبر 2026" on screen, and the same date in words when spoken */
 function dayLabel(key,spoken=false){
-  const off=keyOffset(key);
-  if(off===0)return 'آج';
-  if(off===-1)return 'کل';
-  if(off===-2)return 'پرسوں';
   const [y,m,d]=key.split('-').map(Number);
-  return new Date(y,m-1,d).toLocaleDateString('ur-PK',{day:'numeric',month:'long'});
+  return spoken?`${toWords(d)} ${MONTHS[m-1]} ${toWords(y)}`:`${d} ${MONTHS[m-1]} ${y}`;
 }
 
 function numberGroups(tk){
@@ -287,8 +287,22 @@ function stripDay(toks){
   return {toks:out,off};
 }
 
+/* Decides ادھار (debt, customer owes more) or وصولی (payment, customer paid us).
+   Order matters: clear payment words win; then "سے ... لیے" means we received money;
+   then explicit credit words; then the verb with نے (customer gave money) or کو (we gave credit). */
+function classify(sg,prevType,marker){
+  const has=w=>sg.includes(w);
+  if(PAY_STRONG.some(has))return 'payment';
+  if(DEBT.some(has))return 'debt';
+  if(marker==='سے'&&(has('لیے')||has('لیا')))return 'payment';
+  if(marker==='نے'&&GIVE.some(has))return 'payment';
+  if(marker==='کو'&&GIVE.some(has))return 'debt';
+  if(marker==='نے'&&(has('لیے')||has('لیا')))return 'debt';
+  return prevType;
+}
+
 /* Splits one customer's words into entries: "اور" and commas separate entries */
-function parseEntries(toks){
+function parseEntries(toks,marker=''){
   const segs=[[]];
   toks.forEach(t=>{if(BOUND.includes(t))segs.push([]);else segs[segs.length-1].push(t)});
   const entries=[];
@@ -300,8 +314,7 @@ function parseEntries(toks){
     const rupee=amtGroups.filter(g=>String(sg[g.end+1]||'').startsWith('روپ'));
     const use=rupee.length?rupee:amtGroups;
     const amount=use.reduce((s,g)=>s+g.value,0);
-    const hasPay=sg.some(t=>PAY.includes(t)),hasDebt=sg.some(t=>DEBT.includes(t));
-    const type=hasDebt?'debt':hasPay?'payment':prevType;
+    const type=classify(sg,prevType,marker);
     prevType=type;
     if(amount>0){
       const used=i=>groups.some(g=>i>=g.start&&i<=g.end);
@@ -325,15 +338,17 @@ function parseSpoken(text,ctx={names:[]}){
   const spans=[];
   const claimed=new Array(tk.length).fill(false);
   for(const k of findAllNames(tk,names)){
-    spans.push({s:k.start,e:k.start+k.len,name:k.name});
-    for(let i=k.start;i<k.start+k.len;i++)claimed[i]=true;
+    const nx=k.start+k.len;
+    const mk=SPLIT.includes(tk[nx])?tk[nx]:'';
+    spans.push({s:k.start,e:nx+(mk?1:0),name:k.name,marker:mk});
+    for(let i=k.start;i<nx+(mk?1:0);i++)claimed[i]=true;
   }
   for(let m=0;m<tk.length;m++){
     if(!SPLIT.includes(tk[m])||claimed[m])continue;
     let s=m;
     while(s-1>=0&&!claimed[s-1]&&!BOUND.includes(tk[s-1])&&!STOP.includes(tk[s-1])&&!isNum(tk[s-1])&&!SPLIT.includes(tk[s-1])&&m-s<3)s--;
     if(s===m)continue;
-    spans.push({s,e:m+1,name:clean(tk.slice(s,m).join(' '))});
+    spans.push({s,e:m+1,name:clean(tk.slice(s,m).join(' ')),marker:tk[m]});
     for(let i=s;i<=m;i++)claimed[i]=true;
   }
   spans.sort((a,b)=>a.s-b.s);
@@ -351,7 +366,7 @@ function parseSpoken(text,ctx={names:[]}){
   }else{
     spans.forEach((sp,i)=>{
       const end=i+1<spans.length?spans[i+1].s:tk.length;
-      chunks.push({name:sp.name,toks:tk.slice(sp.e,end)});
+      chunks.push({name:sp.name,marker:sp.marker||'',toks:tk.slice(sp.e,end)});
     });
     if(spans[0].s>0)chunks[0].toks=[...tk.slice(0,spans[0].s),...chunks[0].toks];
   }
@@ -360,7 +375,7 @@ function parseSpoken(text,ctx={names:[]}){
   let lastName='';
   for(const ch of chunks){
     const {toks,off}=stripDay(ch.toks);
-    const entries=parseEntries(toks).map(e=>({...e,day:dayKey(off)}));
+    const entries=parseEntries(toks,ch.marker||'').map(e=>({...e,day:dayKey(off)}));
     const name=ch.name||lastName;
     if(ch.name)lastName=ch.name;
     if(entries.length)groups.push({name,entries});
@@ -630,7 +645,8 @@ function renderConfirm(){
     const sim=findByName(g.name)?[]:similar(g.name);
     const exact=findByName(g.name);
     const rows=g.entries.map((e,i)=>
-      `<div class="entry"><span class="num">${i+1}</span><div class="info"><strong>${e.type==='debt'?'ادھار':'وصولی'}${e.note?' — '+esc(e.note):''}</strong><span class="muted">${e.day?dayLabel(e.day):''}</span></div>`+
+      `<div class="entry"><span class="num">${i+1}</span><div class="info"><strong>${e.note?esc(e.note):'اندراج'}</strong><span class="muted">${e.day?dayLabel(e.day):''}</span></div>`+
+      `<button class="sec" data-act="flip" data-g="${gi}" data-i="${i}">${e.type==='debt'?'ادھار':'وصولی'} ↔</button>`+
       `<div class="bal">${money(e.amount)}</div><button class="red" data-act="rmEntry" data-g="${gi}" data-i="${i}">✖</button></div>`).join('')||'<p class="muted">کوئی اندراج نہیں</p>';
     return `<div class="group"><label>گاہک ${gi+1} کا نام</label>`+
       `<input data-gname="${gi}" value="${esc(g.name)}" autocomplete="off">`+
@@ -739,6 +755,12 @@ document.addEventListener('click',e=>{
   else if(a==='detailSpeak'){const c=byId(openId);if(c)speak(detailSpeech(c))}
   else if(a==='pickName'){
     if(pending&&pending.groups[Number(el.dataset.g)]){pending.groups[Number(el.dataset.g)].name=el.dataset.name;renderConfirm()}
+  }
+  else if(a==='flip'){
+    if(pending){
+      const e=pending.groups[Number(el.dataset.g)]?.entries[Number(el.dataset.i)];
+      if(e){e.type=e.type==='debt'?'payment':'debt';renderConfirm()}
+    }
   }
   else if(a==='rmEntry'){
     if(pending){
