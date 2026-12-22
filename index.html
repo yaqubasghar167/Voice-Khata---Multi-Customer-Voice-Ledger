@@ -1,74 +1,915 @@
 <!doctype html>
 <html lang="ur" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#14532d"><title>وائس کھاتہ</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<title>وائس کھاتہ</title>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
-:root{font-family:system-ui,"Noto Naskh Arabic",sans-serif;color:#17221a;background:#f3f7f3}*{box-sizing:border-box}body{margin:0;padding-bottom:40px}header{background:#14532d;color:white;padding:20px 16px;border-radius:0 0 22px 22px}h1{margin:0;font-size:25px}header p{margin:5px 0 0;color:#d8f0dd}main{max-width:760px;margin:auto;padding:14px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card,.panel{background:white;border:1px solid #e1e9e2;border-radius:16px;padding:14px;box-shadow:0 2px 8px #1231}.panel{margin-top:13px}.panel h2{font-size:18px;margin:0 0 10px}.small,.muted{font-size:13px;color:#627064}.amount{font-size:24px;font-weight:800;margin-top:5px}button{font:inherit;border:0;border-radius:11px;padding:11px 13px;background:#166534;color:white;font-weight:650;cursor:pointer}button.sec{background:#e6f1e8;color:#14532d}button.red{background:#fee2e2;color:#991b1b}button.big{width:100%;padding:17px;font-size:19px}input,select{font:inherit;width:100%;padding:11px;border:1px solid #cbd8cd;border-radius:10px;background:white;margin:4px 0 10px}label{font-size:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1 1 auto}.toggle{display:flex;gap:8px}.toggle button{flex:1;background:#edf2ee;color:#333}.toggle button.on{background:#166534;color:white}.box{background:#eff7f0;border-radius:12px;padding:11px;margin-top:9px;line-height:1.8}.notice{background:#fff7df;border:1px solid #f1dfa4;padding:10px;border-radius:12px;font-size:13px;line-height:1.7;margin-top:10px}.customer,.tx,.batchrow{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #edf1ed}.info{flex:1;min-width:0}.info strong{display:block}.bal{font-weight:800;white-space:nowrap}.due{color:#b91c1c}.ok{color:#166534}.badge{font-size:11px;padding:3px 8px;border-radius:9px;background:#e5e7eb}.badge.debt{background:#fee2e2;color:#991b1b}.badge.payment{background:#dcfce7;color:#166534}.hidden{display:none!important}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{font-size:13px;padding:8px 10px}.entryedit{display:grid;grid-template-columns:1fr 100px 90px;gap:6px;align-items:center;margin:8px 0}.entryedit input{margin:0;min-width:0}.entryedit select{margin:0}.subpanel{background:#f8faf8;border:1px solid #e5ece6;border-radius:12px;padding:10px;margin-top:10px}#toast{position:fixed;bottom:14px;left:14px;right:14px;background:#17351f;color:white;padding:12px;border-radius:12px;display:none;text-align:center;z-index:20}#undo{position:fixed;top:10px;left:10px;right:10px;background:#1f2937;color:white;padding:10px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;z-index:15}#undo button{background:#facc15;color:#111}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;padding:8px;border-bottom:1px solid #e8eee9}.pill{display:inline-block;padding:4px 8px;border-radius:8px;background:#eef4ef}
-</style></head>
+:root{font-family:system-ui,"Noto Nastaliq Urdu","Noto Naskh Arabic",sans-serif;color:#17221a;background:#f4f7f4}
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:40px}
+header{background:#14532d;color:#fff;padding:18px 16px 20px;border-radius:0 0 22px 22px}
+h1{margin:0;font-size:25px}
+header p{margin:5px 0 0;color:#d9f5df;font-size:14px}
+main{max-width:720px;margin:auto;padding:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.card,.panel{background:#fff;border:1px solid #e2e9e3;border-radius:16px;padding:14px;box-shadow:0 2px 8px #1231}
+.panel{margin-top:13px}
+.panel h2{font-size:18px;margin:0 0 10px}
+.small{font-size:13px;color:#607064}
+.amount{font-size:24px;font-weight:750;margin-top:4px}
+button{font:inherit;border:0;border-radius:12px;padding:11px 14px;background:#166534;color:#fff;font-weight:650;cursor:pointer}
+button.sec{background:#e7f2e9;color:#14532d}
+button.red{background:#fee2e2;color:#991b1b}
+button.big{width:100%;padding:18px;font-size:19px;border-radius:16px}
+button:disabled{opacity:.5}
+input,select{font:inherit;width:100%;padding:11px;border:1px solid #cbd8cd;border-radius:10px;background:#fff;margin:4px 0 10px}
+label{font-size:14px;color:#33463a}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1 1 auto}
+.toggle{display:flex;gap:8px}
+.toggle button{flex:1;background:#eef2ef;color:#333}
+.toggle button.on{background:#166534;color:#fff}
+.muted{color:#657267;font-size:12px}
+.box{background:#f0f7f1;border-radius:12px;padding:11px;margin-top:9px;line-height:1.7}
+.notice{background:#fff7df;border:1px solid #f3df9b;padding:10px;border-radius:12px;font-size:13px;line-height:1.6;margin-top:10px}
+.cust,.entry{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #edf1ed}
+.cust:last-child,.entry:last-child{border:0}
+.info{flex:1;min-width:0}
+.info strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bal{font-weight:750;white-space:nowrap}
+.due{color:#b91c1c}
+.ok{color:#166534}
+.cust button,.entry button{padding:8px 10px;font-size:13px}
+.av{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.badge{font-size:11px;padding:2px 7px;border-radius:9px;background:#e5e7eb;color:#374151;margin-inline-start:6px}
+.num{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:#166534;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.group{border:1px solid #dfe7e0;border-radius:14px;padding:10px;margin-bottom:12px;background:#fbfdfb}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
+.chips button{background:#e7f2e9;color:#14532d;font-size:13px;padding:7px 10px}
+#toast{position:fixed;bottom:16px;left:16px;right:16px;background:#16351f;color:#fff;padding:12px;border-radius:12px;display:none;text-align:center;z-index:9;line-height:1.6}
+#undo{position:fixed;top:12px;left:12px;right:12px;background:#1f2937;color:#fff;padding:12px;border-radius:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:10}
+#undo button{background:#facc15;color:#111}
+#installBtn{background:#facc15;color:#111;width:100%;margin-top:10px}
+.hidden{display:none}
+</style>
+</head>
 <body>
-<header><h1>🎙️ وائس کھاتہ</h1><p>ایک آواز میں کئی گاہکوں کا حساب، اور کھاتہ سننے کی سہولت</p></header>
+<header>
+<h1>🎙️ وائس کھاتہ</h1>
+<p>بول کر حساب لکھیں، ہر گاہک کا الگ کھاتہ</p>
+<button id="installBtn" class="hidden">📲 فون پر ایپ انسٹال کریں</button>
+</header>
 <main>
-<div class="stats"><div class="card"><div class="small">کل بقایا</div><div class="amount" id="totalDue">0 روپے</div></div><div class="card"><div class="small">کل گاہک</div><div class="amount" id="customerCount">0</div></div><div class="card"><div class="small">آج کا ادھار</div><div class="amount" id="todayDebt">0</div></div><div class="card"><div class="small">آج کی وصولی</div><div class="amount" id="todayPay">0</div></div></div>
-<section class="panel"><h2>🎤 ایک وائس میں 5 سے 10 گاہک</h2><button class="big" id="mic">🎙️ بولنے کے لیے دبائیں</button><div class="muted" style="margin-top:8px">مثال: عبداللہ دو سو ادھار، اکرم تین سو واپس، سلیم ڈیڑھ سو ادھار، پھر عبداللہ سو واپس۔ اندراج محفوظ کرنے سے پہلے تصدیق ہوگی۔</div><div class="muted" id="speechStatus"></div><div id="heard" class="box hidden"></div><div id="review" class="subpanel hidden"><h2>اندراجات کی تصدیق</h2><div class="muted" id="reviewMeta"></div><div id="reviewRows"></div><div class="row"><button id="saveBatch">تمام اندراجات محفوظ کریں</button><button class="sec" id="cancelBatch">منسوخ</button></div></div></section>
-<section class="panel"><h2>✍️ دستی اندراج</h2><label>گاہک کا نام</label><input id="manualName" placeholder="مثلاً عبداللہ"><label>رقم</label><input id="manualAmount" type="number" min="1" inputmode="numeric" placeholder="مثلاً 250"><div class="toggle" id="manualType"><button data-type="debt" class="on">ادھار</button><button data-type="payment">وصولی</button></div><button id="manualSave" style="margin-top:10px">محفوظ کریں</button></section>
-<section class="panel"><h2>👥 گاہکوں کے کھاتے</h2><input id="search" placeholder="گاہک تلاش کریں"><div id="customerList"></div></section>
-<section class="panel hidden" id="detail"><div class="row"><h2 id="detailName" style="flex:1"></h2><button class="sec" id="closeDetail">واپس</button></div><div class="amount" id="detailBalance"></div><div class="actions" style="margin:10px 0"><button class="sec" id="speakShort">🔊 مختصر کھاتہ سنیں</button><button class="sec" id="speakFull">📜 مکمل کھاتہ سنیں</button></div><div class="box" id="detailSummary"></div><div id="transactions"></div><div class="subpanel"><h3>نیا اندراج</h3><input id="quickAmount" type="number" min="1" placeholder="رقم"><div class="toggle" id="quickType"><button data-type="debt" class="on">ادھار</button><button data-type="payment">وصولی</button></div><button id="quickSave" style="margin-top:8px">اندراج محفوظ کریں</button></div></section>
-<section class="panel"><h2>📅 آج کا حساب</h2><div id="todaySummary" class="box"></div><button class="sec" id="speakToday">🔊 آج کا حساب سنائیں</button></section>
-<section class="panel"><h2>🛡️ بیک اپ اور بحالی</h2><div class="notice">ڈیٹا اسی موبائل/براؤزر میں محفوظ ہے۔ فون بدلنے یا براؤزر ڈیٹا صاف کرنے سے پہلے بیک اپ ضرور ڈاؤن لوڈ کریں۔</div><div class="row"><button class="sec" id="export">بیک اپ ڈاؤن لوڈ</button><button class="sec" id="import">بیک اپ بحال</button><input id="backupFile" type="file" accept=".json,application/json" class="hidden"></div></section>
-<p class="muted">Voice Khata • مالی اندراج ہمیشہ محفوظ کرنے سے پہلے چیک کریں۔</p>
-</main><div id="undo" class="hidden"><span id="undoText"></span><button id="undoBtn">واپس</button></div><div id="toast"></div>
+<div class="stats">
+ <div class="card"><div class="small">کل بقایا</div><div class="amount" id="totalDue">0 روپے</div></div>
+ <div class="card"><div class="small">کل گاہک</div><div class="amount" id="customerCount">0</div></div>
+</div>
+
+<div class="notice hidden" id="bkNote">
+ <div id="bkText"></div>
+ <div class="row" style="margin-top:8px"><button class="sec" id="bkNow">ابھی بیک اپ لیں</button></div>
+</div>
+
+<section class="panel">
+ <h2>🎤 بول کر اندراج</h2>
+ <button class="big" id="mic">🎙️ بولنے کے لیے دبائیں</button>
+ <div class="muted" style="margin-top:7px">
+  ایک ہی بار میں کئی گاہک بولیں: "محمد یعقوب نے 500 کا سودا لیا، عمران نے 500 جمع کرایا، فہیم نے 200 ادھار لیا"۔
+  دن بھی بولیں: "کل"، "پرسوں"، "دو دن پہلے"۔ پہلے ایپ سنائے گی، پھر آپ "ہاں" یا "نہیں" کہیں۔
+ </div>
+ <label class="row" style="margin-top:10px"><input type="checkbox" id="autoSave" style="width:auto;margin:0"> <span>بھروسے والے اندراج خودکار محفوظ کریں (واپس کا بٹن ساتھ ہوگا)</span></label>
+ <div class="muted" id="status"></div>
+ <div id="heard" class="box hidden"></div>
+
+ <div id="confirm" class="panel hidden">
+  <h2>تصدیق کریں</h2>
+  <div id="cGroups"></div>
+  <div class="row" style="margin-top:12px"><button id="cSave">✅ ہاں، محفوظ کریں</button><button class="sec" id="cCancel">❌ نہیں، منسوخ</button></div>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>✍️ دستی اندراج</h2>
+ <label>گاہک کا نام</label>
+ <input id="mName" autocomplete="off" placeholder="مثلاً عبداللہ">
+ <label>رقم (روپے)</label>
+ <input id="mAmount" type="number" inputmode="numeric" min="1" step="1" placeholder="مثلاً 400">
+ <div class="toggle" id="mType"><button data-type="debt">ادھار</button><button data-type="payment">وصولی</button></div>
+ <label style="display:block;margin-top:10px">تفصیل (اختیاری)</label>
+ <input id="mNote" autocomplete="off" placeholder="مثلاً کینو، امرود، آلو">
+ <button id="mSave">محفوظ کریں</button>
+</section>
+
+<section class="panel">
+ <h2>📅 آج کا خلاصہ</h2>
+ <div class="row"><button class="sec" id="todaySpeak">🔊 آج کا خلاصہ سنائیں</button></div>
+ <div class="box" id="todayBox"></div>
+</section>
+
+<section class="panel">
+ <h2>👥 گاہکوں کے کھاتے</h2>
+ <div class="row">
+  <input id="search" placeholder="گاہک تلاش کریں..." autocomplete="off">
+  <select id="areaFilter" style="flex:0 0 150px"></select>
+ </div>
+ <div class="muted">بقایا والے اوپر ہیں۔ سرخ = بقایا، سبز = اضافی جمع، گرے = حساب صاف۔ ⭐ پسندیدہ گاہک۔</div>
+ <div id="list"></div>
+</section>
+
+<section class="panel hidden" id="detail">
+ <div class="row"><div id="dAv" style="flex:0 0 52px"></div><h2 id="dName" style="margin:0;flex:1"></h2><button class="sec" id="closeDetail">واپس</button></div>
+ <div class="amount" id="dBal"></div>
+ <div class="row" style="margin-top:8px">
+  <button class="sec" data-act="photo">📷 تصویر</button>
+  <button class="sec" data-act="fav" id="favBtn">⭐ پسندیدہ</button>
+  <button class="sec" data-act="speak">🔊 مختصر</button>
+  <button class="sec" data-act="detailSpeak">📜 پورا کھاتہ سنائیں</button>
+  <button class="sec" data-act="wa">📱 واٹس ایپ یاد دہانی</button>
+  <button class="sec" data-act="rename">✏️ نام</button>
+  <button class="red" data-act="delcust">🗑 کھاتہ حذف</button>
+ </div>
+ <input type="file" id="photoIn" accept="image/*" class="hidden">
+ <div class="row">
+  <input id="dArea" placeholder="محلہ / گلی" autocomplete="off">
+  <input id="dPhone" placeholder="فون نمبر (واٹس ایپ کے لیے)" inputmode="tel" autocomplete="off">
+ </div>
+ <button class="sec" data-act="saveInfo">معلومات محفوظ کریں</button>
+ <div class="row" style="margin-top:12px">
+  <input id="qAmt" type="number" inputmode="numeric" placeholder="رقم" style="flex:1">
+  <input id="qNote" autocomplete="off" placeholder="تفصیل (اختیاری)" style="flex:2">
+ </div>
+ <div class="row">
+  <button data-act="quick" data-type="debt">➕ ادھار لکھیں</button>
+  <button class="sec" data-act="quick" data-type="payment">💰 وصولی لکھیں</button>
+ </div>
+ <div id="dTx" style="margin-top:10px"></div>
+</section>
+
+<section class="panel">
+ <h2>ڈیٹا کی حفاظت</h2>
+ <div class="notice">آپ کا ڈیٹا اسی فون کے براؤزر میں محفوظ ہے۔ فون بدلنے یا براؤزر کا ڈیٹا صاف کرنے سے پہلے بیک اپ ضرور لیں۔ بیک اپ فائل Google Drive میں رکھیں۔</div>
+ <div class="row" style="margin-top:10px">
+  <button class="sec" id="exportBtn">بیک اپ ڈاؤن لوڈ کریں</button>
+  <button class="sec" id="importBtn">بیک اپ بحال کریں</button>
+  <input class="hidden" type="file" id="fileInput" accept="application/json,.json">
+ </div>
+</section>
+<p class="muted">وائس کھاتہ • ورژن 4 • محفوظ کرنے سے پہلے ایپ جو سنائے وہ ضرور سنیں۔</p>
+</main>
+<div id="undo" class="hidden"><span id="undoText"></span><button id="undoBtn">واپس</button></div>
+<div id="toast"></div>
+
 <script>
-const $=id=>document.getElementById(id), DB='voiceKhataBatchV4';
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-const clean=s=>String(s??'').replace(/[،۔,.!?؟]/g,' ').replace(/\s+/g,' ').trim();
-const norm=s=>clean(s).replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).toLowerCase();
+/* ===================== PURE LOGIC (tested separately) ===================== */
+const $=id=>document.getElementById(id);
+const DB='voiceKhataDataV4', PREV=['voiceKhataDataV3','voiceKhataDataV2','voiceKhataDataV1'], BK_KEY='voiceKhataLastBackup', AUTO_KEY='voiceKhataAuto';
+
+const N=['صفر','ایک','دو','تین','چار','پانچ','چھ','سات','آٹھ','نو','دس','گیارہ','بارہ','تیرہ','چودہ','پندرہ','سولہ','سترہ','اٹھارہ','انیس','بیس','اکیس','بائیس','تیئس','چوبیس','پچیس','چھبیس','ستائیس','اٹھائیس','انتیس','تیس','اکتیس','بتیس','تینتیس','چونتیس','پینتیس','چھتیس','سینتیس','اڑتیس','انتالیس','چالیس','اکتالیس','بیالیس','تینتالیس','چوالیس','پینتالیس','چھیالیس','سینتالیس','اڑتالیس','انچاس','پچاس','اکاون','باون','ترپن','چون','پچپن','چھپن','ستاون','اٹھاون','انسٹھ','ساٹھ','اکسٹھ','باسٹھ','تریسٹھ','چونسٹھ','پینسٹھ','چھیاسٹھ','سڑسٹھ','اڑسٹھ','انہتر','ستر','اکہتر','بہتر','تہتر','چوہتر','پچہتر','چھہتر','ستتر','اٹھتر','اناسی','اسی','اکیاسی','بیاسی','تراسی','چوراسی','پچاسی','چھیاسی','ستاسی','اٹھاسی','نواسی','نوے','اکانوے','بانوے','ترانوے','چورانوے','پچانوے','چھیانوے','ستانوے','اٹھانوے','ننانوے'];
+const VAL={'اک':1}; N.forEach((w,i)=>{if(i>0)VAL[w]=i});
+const MULT={'سو':100,'ہزار':1000,'لاکھ':100000};
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const isNum=t=>/^\d+$/.test(t)||has(VAL,t)||has(MULT,t);
+const tokVal=t=>/^\d+$/.test(t)?Number(t):VAL[t];
+
+const PAY=['واپس','جمع','ادا','دیے','دیئے','لوٹا','لوٹائے','کرائے','کرایا','کرائی','لوٹایا'];
+const DEBT=['ادھار','قرض','سودا','سودے','خریدا','لیا','لیے'];
+const SPLIT=['نے','کو','سے'];
+const BOUND=['|','اور'];
+const UNITS=['کلو','کلوگرام','درجن','پاؤ','گرام','عدد'];
+const QBAL=['کتنا','کتنی','کتنے','بقایا'];
+const QFULL=['پورا','مکمل','تفصیل','سناؤ','سنا','بتاؤ','بتاو'];
+const STOP=['کے','کی','کا','لیے','لئے','لی','لیا','لیں','کیے','کیا','نے','کو','سے','ہیں','ہے','روپے','روپیہ','آج','کل','پرسوں','پہلے','دن','پچھلے','ہفتے','ہفتہ','ہوئی','ہوا','ہوئے','ہوں','کرو','بولو','ہیں',...PAY,...DEBT,...QBAL,...QFULL];
+const ORD=['پہلا','دوسرا','تیسرا','چوتھا','پانچواں','چھٹا','ساتواں','آٹھواں','نواں','دسواں'];
+const YES=['ہاں','جی ہاں','ٹھیک','درست','صحیح','اوکے','اوک','ٹھیک ہے','بالکل'];
+const NO=['نہیں','غلط','منسوخ','رہنے دو','رہنے'];
+
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const clean=s=>String(s??'').replace(/[،۔,.!?؟|]/g,' ').replace(/\s+/g,' ').trim();
+const norm=s=>clean(s).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/ۃ|ة/g,'ہ').toLowerCase();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=n=>'Rs. '+Math.round(n).toLocaleString('en-PK');
-const dateNow=()=>new Date().toISOString();
-const fmtDate=s=>new Date(s).toLocaleString('ur-PK',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
-const digits={'صفر':0,'ایک':1,'اک':1,'دو':2,'تین':3,'چار':4,'پانچ':5,'چھ':6,'سات':7,'آٹھ':8,'نو':9,'دس':10,'گیارہ':11,'بارہ':12,'تیرہ':13,'چودہ':14,'پندرہ':15,'سولہ':16,'سترہ':17,'اٹھارہ':18,'انیس':19,'بیس':20,'اکیس':21,'بائیس':22,'تیئس':23,'چوبیس':24,'پچیس':25,'چھبیس':26,'ستائیس':27,'اٹھائیس':28,'انتیس':29,'تیس':30,'چالیس':40,'پچاس':50,'ساٹھ':60,'ستر':70,'اسی':80,'نوے':90};
-function parseNum(raw){let t=norm(raw);if(/^\d+$/.test(t))return Number(t);let w=t.split(' '),sum=0,cur=0;for(let i=0;i<w.length;i++){let x=w[i];if(x==='ڈیڑھ'){cur+=1.5;continue}if(x==='ڈھائی'){cur+=2.5;continue}if(x==='ساڑھے'){let n=digits[w[++i]];if(n==null)return null;cur+=n+.5;continue}if(digits[x]!=null){cur+=digits[x];continue}if(x==='سو'){sum+=(cur||1)*100;cur=0;continue}if(x==='ہزار'){sum+=(cur||1)*1000;cur=0;continue}if(x==='لاکھ'){sum+=(cur||1)*100000;cur=0;continue}return null}return Math.round(sum+cur)}
-const words=Object.keys(digits).sort((a,b)=>b.length-a.length).join('|');
-function load(){try{let d=JSON.parse(localStorage.getItem(DB)||'{}');if(Array.isArray(d.customers))return d}catch(e){};for(let k of ['voiceKhataDataV3','voiceKhataDataV2','voiceKhataDataV1']){try{let d=JSON.parse(localStorage.getItem(k));if(d&&Array.isArray(d.customers))return d}catch(e){}}return {customers:[]}}
-let data=load(),pending=[],activeId=null,lastBatch=null,undoTimer=null,manualType='debt',quickType='debt';
-function save(){try{localStorage.setItem(DB,JSON.stringify(data));return true}catch(e){toast('موبائل میں جگہ کم ہے؛ اندراج محفوظ نہیں ہوا');return false}}
-function customer(name){return data.customers.find(c=>norm(c.name)===norm(name))}
-function balance(c){return c.transactions.reduce((s,t)=>s+(t.type==='debt'?t.amount:-t.amount),0)}
-function totals(c){return c.transactions.reduce((a,t)=>(a[t.type]+=t.amount,a),{debt:0,payment:0})}
-function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3200)}
-function speak(s){if(!('speechSynthesis'in window)){toast('اس فون میں آواز سنانے کی سہولت دستیاب نہیں');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(s);u.lang='ur-PK';u.rate=.88;let v=speechSynthesis.getVoices().find(x=>/^ur/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}
-function wordsNum(n){n=Math.round(n);return n.toLocaleString('ur-PK')}
-function balanceSentence(c){let b=balance(c);return b>0?`بقایا ${wordsNum(b)} روپے ہے۔`:b<0?`${wordsNum(-b)} روپے اضافی جمع ہیں۔`:'کھاتہ صاف ہے۔'}
-function summary(c){let t=totals(c);return `${c.name} کا کھاتہ۔ کل ادھار ${wordsNum(t.debt)} روپے۔ کل وصولی ${wordsNum(t.payment)} روپے۔ ${balanceSentence(c)}`}
-function todayStats(){let d=0,p=0,today=new Date().toDateString();data.customers.forEach(c=>c.transactions.forEach(x=>{if(new Date(x.date).toDateString()===today)(x.type==='debt'?d+=x.amount:p+=x.amount)}));return {d,p}}
-function render(){let due=data.customers.reduce((s,c)=>s+Math.max(0,balance(c)),0);$('totalDue').textContent=money(due);$('customerCount').textContent=data.customers.length;let t=todayStats();$('todayDebt').textContent=money(t.d);$('todayPay').textContent=money(t.p);$('todaySummary').textContent=`آج کا ادھار ${money(t.d)}، آج کی وصولی ${money(t.p)}۔`;let q= $('search').value||'';let cs=[...data.customers].filter(c=>norm(c.name).includes(norm(q))).sort((a,b)=>balance(b)-balance(a));$('customerList').innerHTML=cs.map(c=>`<div class="customer"><div class="info"><strong>${esc(c.name)}</strong><span class="small">${c.transactions.length} اندراج • آخری تاریخ: ${c.transactions.length?esc(fmtDate(c.transactions.at(-1).date)):'کوئی اندراج نہیں'}</span></div><div class="bal ${balance(c)>0?'due':'ok'}">${money(balance(c))}</div><button class="sec" data-open="${c.id}">کھولیں</button></div>`).join('')||'<p class="muted">ابھی کوئی گاہک نہیں۔ وائس یا دستی اندراج کریں۔</p>';if(activeId)renderDetail()}
-function renderDetail(){let c=data.customers.find(x=>x.id===activeId);if(!c){$('detail').classList.add('hidden');return}$('detail').classList.remove('hidden');$('detailName').textContent=c.name+' کا کھاتہ';$('detailBalance').textContent=money(balance(c));$('detailSummary').textContent=summary(c);$('transactions').innerHTML='<h3>تاریخ وار لین دین</h3>'+[...c.transactions].sort((a,b)=>b.date.localeCompare(a.date)).map(t=>`<div class="tx"><div class="info"><strong>${t.type==='debt'?'ادھار':'وصولی'} • ${esc(fmtDate(t.date))}</strong><span class="small">اندراج نمبر ${esc(t.id.slice(-5))}</span></div><div class="bal ${t.type==='debt'?'due':'ok'}">${t.type==='debt'?'+':'−'} ${money(t.amount)}</div><button class="red" data-delete="${t.id}">حذف</button></div>`).join('');}
-function addCustomerEntry(name,type,amount,date=dateNow()){name=clean(name);amount=Math.round(Number(amount));if(!name||!(amount>0))return null;let c=customer(name);if(!c){c={id:uid(),name,transactions:[]};data.customers.push(c)}let tx={id:uid(),date,amount,type:type==='payment'?'payment':'debt'};c.transactions.push(tx);return {cid:c.id,txid:tx.id}}
-function batchCommit(entries){let before=JSON.stringify(data),ids=[];for(let e of entries){let r=addCustomerEntry(e.name,e.type,e.amount);if(!r){data=JSON.parse(before);toast('کسی اندراج میں مسئلہ ہے؛ کچھ محفوظ نہیں ہوا');return false}ids.push(r)}if(!save()){data=JSON.parse(before);return false}lastBatch=ids;showUndo(`${ids.length} اندراجات محفوظ ہوگئے`);render();return true}
-function showUndo(s){$('undoText').textContent=s;$('undo').classList.remove('hidden');clearTimeout(undoTimer);undoTimer=setTimeout(()=>$('undo').classList.add('hidden'),10000)}
-function undo(){if(!lastBatch)return;let before=JSON.stringify(data);for(let x of lastBatch){let c=data.customers.find(c=>c.id===x.cid);if(c)c.transactions=c.transactions.filter(t=>t.id!==x.txid)}data.customers=data.customers.filter(c=>c.transactions.length||!lastBatch.some(x=>x.cid===c.id));if(!save()){data=JSON.parse(before);return}lastBatch=null;$('undo').classList.add('hidden');render();toast('آخری بیچ واپس ہوگیا')}
-function parseBatch(text){let s=clean(text),known=[...data.customers].sort((a,b)=>norm(b.name).length-norm(a.name).length);let hits=[];for(let c of known){let re=new RegExp(norm(c.name).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'),m;while((m=re.exec(norm(s))))hits.push({name:c.name,start:m.index,end:m.index+norm(c.name).length})}hits.sort((a,b)=>a.start-b.start);let unique=[];for(let h of hits){if(!unique.some(x=>h.start<x.end&&h.end>x.start))unique.push(h)}let chunks=[];if(unique.length){for(let i=0;i<unique.length;i++){let h=unique[i],end=unique[i+1]?.start??s.length;chunks.push({name:h.name,text:s.slice(h.end,end)})}}else{let parts=s.split(/،| پھر | اور پھر |؛|[.!؟]/).map(clean).filter(Boolean);for(let p of parts){let m=p.match(/^(.{1,35}?)\\s+(?:نے\\s*)?(.+)$/);if(m)chunks.push({name:clean(m[1].replace(/^(اور|پھر)\\s*/,'')),text:m[2]})}}
-let out=[];for(let ch of chunks){let txType=/واپس|جمع|ادا|وصول|دے دیا|دے دیے|لوٹایا|لوٹائے/.test(ch.text)?'payment':/ادھار|قرض|کھاتے میں|لے لیا|لے گئے|لکھو/.test(ch.text)?'debt':null;let candidates=[...ch.text.matchAll(/[0-9۰-۹٠-٩]+|(?:ڈیڑھ|ڈھائی|ساڑھے\s+\S+|صفر|ایک|اک|دو|تین|چار|پانچ|چھ|سات|آٹھ|نو|دس|گیارہ|بارہ|تیرہ|چودہ|پندرہ|سولہ|سترہ|اٹھارہ|انیس|بیس|اکیس|بائیس|تیئس|چوبیس|پچیس|چھبیس|ستائیس|اٹھائیس|انتیس|تیس|چالیس|پچاس|ساٹھ|ستر|اسی|نوے|سو)(?:\s+(?:سو|ہزار|لاکھ|ایک|دو|تین|چار|پانچ|چھ|سات|آٹھ|نو|دس))* /g)];let amount=null;for(let m of candidates){amount=parseNum(m[0].trim());if(amount>0)break}if(!amount){let ns=ch.text.match(/[0-9۰-۹٠-٩]+/);if(ns)amount=parseNum(ns[0])}if(txType&&amount>0)out.push({name:ch.name,type:txType,amount})}
-return out}
-function showReview(entries,heard){pending=entries.map(x=>({...x}));$('heard').textContent='آپ نے کہا: '+heard;$('heard').classList.remove('hidden');$('review').classList.remove('hidden');$('reviewMeta').textContent=`${pending.length} اندراجات ملے۔ ہر نام، قسم اور رقم چیک کریں۔`;renderReview();$('review').scrollIntoView({behavior:'smooth'})}
-function renderReview(){$('reviewRows').innerHTML=pending.map((e,i)=>`<div class="batchrow"><div class="info"><strong>${i+1}. ${esc(e.name)}</strong><div class="entryedit"><select data-field="type" data-i="${i}"><option value="debt" ${e.type==='debt'?'selected':''}>ادھار</option><option value="payment" ${e.type==='payment'?'selected':''}>وصولی</option></select><input data-field="amount" data-i="${i}" type="number" min="1" value="${e.amount}"><button class="red" data-remove="${i}">حذف</button></div></div><span class="badge ${e.type}">${e.type==='debt'?'ادھار':'وصولی'}</span></div>`).join('');}
-$('reviewRows').addEventListener('change',e=>{let i=Number(e.target.dataset.i),f=e.target.dataset.field;if(f&&pending[i]){pending[i][f]=f==='amount'?Number(e.target.value):e.target.value;renderReview()}});$('reviewRows').addEventListener('input',e=>{let i=Number(e.target.dataset.i);if(e.target.dataset.field==='amount'&&pending[i])pending[i].amount=Number(e.target.value)});$('reviewRows').addEventListener('click',e=>{let i=Number(e.target.closest('[data-remove]')?.dataset.remove);if(Number.isInteger(i)&&pending[i]){pending.splice(i,1);renderReview()}});
-$('saveBatch').onclick=()=>{if(!pending.length){toast('کوئی اندراج موجود نہیں');return}if(pending.some(x=>!x.name||!(x.amount>0))){toast('نام اور رقم درست کریں');return}if(batchCommit(pending)){pending=[];$('review').classList.add('hidden');speak('تمام اندراجات محفوظ ہوگئے۔')}};$('cancelBatch').onclick=()=>{$('review').classList.add('hidden');pending=[]};
-let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){let rec=new SR();rec.lang='ur-PK';rec.continuous=false;rec.interimResults=false;rec.maxAlternatives=1;rec.onstart=()=>$('speechStatus').textContent='سن رہا ہے، اب بولیں';rec.onresult=e=>{let heard=e.results[0][0].transcript;$('speechStatus').textContent='';let entries=parseBatch(heard);if(!entries.length){$('heard').textContent='آواز: '+heard+' ۔ نام، ادھار/وصولی یا رقم واضح نہیں ہوئی۔ دستی اندراج کریں یا دوبارہ بولیں۔';$('heard').classList.remove('hidden');return}showReview(entries,heard)};rec.onerror=e=>$('speechStatus').textContent='وائس مسئلہ: '+e.error+'۔ مائیک اجازت، انٹرنیٹ اور Chrome چیک کریں۔';rec.onend=()=>{$('mic').disabled=false;$('mic').textContent='🎙️ بولنے کے لیے دبائیں'};$('mic').onclick=()=>{try{$('mic').disabled=true;$('mic').textContent='سن رہا ہے...';rec.start()}catch(e){$('mic').disabled=false;toast('دوبارہ کوشش کریں')}}}else{$('mic').disabled=true;$('speechStatus').textContent='اس براؤزر میں وائس ٹائپنگ دستیاب نہیں؛ Chrome استعمال کریں یا دستی اندراج کریں۔'}
-$('manualType').onclick=e=>{let b=e.target.closest('button');if(!b)return;manualType=b.dataset.type;[...$('manualType').children].forEach(x=>x.classList.toggle('on',x===b))};$('manualSave').onclick=()=>{let name=$('manualName').value,amt=Number($('manualAmount').value);if(batchCommit([{name,type:manualType,amount:amt}])){$('manualName').value='';$('manualAmount').value=''}};
-$('customerList').onclick=e=>{let b=e.target.closest('[data-open]');if(b){activeId=b.dataset.open;renderDetail();$('detail').scrollIntoView({behavior:'smooth'})}};$('search').oninput=render;
-$('closeDetail').onclick=()=>{activeId=null;$('detail').classList.add('hidden')};
-$('speakShort').onclick=()=>{let c=data.customers.find(c=>c.id===activeId);if(c)speak(summary(c))};
-$('speakFull').onclick=()=>{let c=data.customers.find(c=>c.id===activeId);if(c){let list=[...c.transactions].sort((a,b)=>a.date.localeCompare(b.date)).map((t,i)=>`${i+1}۔ ${fmtDate(t.date)} کو ${t.type==='debt'?'ادھار':'وصولی'} ${wordsNum(t.amount)} روپے۔`).join(' ');speak(`${summary(c)} لین دین کی تفصیل۔ ${list}`)}};
-$('quickType').onclick=e=>{let b=e.target.closest('button');if(!b)return;quickType=b.dataset.type;[...$('quickType').children].forEach(x=>x.classList.toggle('on',x===b))};$('quickSave').onclick=()=>{let c=data.customers.find(c=>c.id===activeId),a=Number($('quickAmount').value);if(c&&batchCommit([{name:c.name,type:quickType,amount:a}]))$('quickAmount').value=''};
-$('transactions').onclick=e=>{let b=e.target.closest('[data-delete]');if(!b)return;let c=data.customers.find(c=>c.id===activeId);if(!c||!confirm('یہ لین دین حذف کریں؟'))return;let old=JSON.stringify(data);c.transactions=c.transactions.filter(t=>t.id!==b.dataset.delete);if(!save())data=JSON.parse(old);render()};
-$('speakToday').onclick=()=>{let t=todayStats();speak(`آج کا ادھار ${wordsNum(t.d)} روپے، آج کی وصولی ${wordsNum(t.p)} روپے۔`)};
-$('undoBtn').onclick=undo;
-$('export').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='voice-khata-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('بیک اپ ڈاؤن لوڈ ہوگیا')};
-$('import').onclick=()=>$('backupFile').click();$('backupFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.customers))throw 0;if(confirm('موجودہ ڈیٹا کی جگہ بیک اپ بحال کریں؟')){data=d;if(save()){activeId=null;render();toast('بیک اپ بحال ہوگیا')}}}catch(x){toast('بیک اپ فائل درست نہیں')}};r.readAsText(f);e.target.value=''};
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
-render();
-</script></body></html>
+const money=n=>`${Math.round(n).toLocaleString('en-PK')} روپے`;
+
+function toWords(n){
+  n=Math.round(Number(n)||0);
+  if(n===0)return 'صفر';
+  if(n<0||n>=10000000)return String(n);
+  const parts=[];
+  const lakh=Math.floor(n/100000); if(lakh)parts.push(N[lakh]+' لاکھ');
+  const th=Math.floor((n%100000)/1000); if(th)parts.push(N[th]+' ہزار');
+  const h=Math.floor((n%1000)/100); if(h)parts.push((h===1?'ایک':N[h])+' سو');
+  const r=n%100; if(r)parts.push(N[r]);
+  return parts.join(' ');
+}
+
+/* Local date key YYYY-MM-DD for "today plus offset days" */
+function dayKey(off=0){
+  const d=new Date();
+  d.setDate(d.getDate()+off);
+  const m=String(d.getMonth()+1).padStart(2,'0'), dd=String(d.getDate()).padStart(2,'0');
+  return `${d.getFullYear()}-${m}-${dd}`;
+}
+function keyOffset(key){
+  const [y,m,d]=key.split('-').map(Number);
+  const a=Date.UTC(y,m-1,d), b=Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate());
+  return Math.round((a-b)/864e5);
+}
+function dayLabel(key,spoken=false){
+  const off=keyOffset(key);
+  if(off===0)return 'آج';
+  if(off===-1)return 'کل';
+  if(off===-2)return 'پرسوں';
+  const [y,m,d]=key.split('-').map(Number);
+  return new Date(y,m-1,d).toLocaleDateString('ur-PK',{day:'numeric',month:'long'});
+}
+
+function numberGroups(tk){
+  const g=[];
+  let i=0;
+  while(i<tk.length){
+    if(!isNum(tk[i])){i++;continue}
+    let j=i,total=0,cur=0;
+    while(j<tk.length&&isNum(tk[j])){
+      const t=tk[j];
+      if(has(MULT,t)){
+        if(t==='سو')cur=(cur||1)*100;
+        else{total+=(cur||1)*MULT[t];cur=0}
+      }else cur+=tokVal(t);
+      j++;
+    }
+    g.push({value:total+cur,start:i,end:j-1});
+    i=j;
+  }
+  return g;
+}
+
+/* Finds saved customer names in the spoken words, longest first, without overlap */
+function findAllNames(tk,names){
+  const cands=[];
+  for(const nm of names){
+    const nt=norm(nm).split(' ').filter(Boolean);
+    if(!nt.length)continue;
+    for(let i=0;i+nt.length<=tk.length;i++){
+      if(nt.every((w,k)=>norm(tk[i+k])===w))cands.push({start:i,len:nt.length,name:nm});
+    }
+  }
+  cands.sort((a,b)=>b.len-a.len||a.start-b.start);
+  const used=new Set(),res=[];
+  for(const c of cands){
+    let ok=true;
+    for(let i=c.start;i<c.start+c.len;i++)if(used.has(i)){ok=false;break}
+    if(!ok)continue;
+    for(let i=c.start;i<c.start+c.len;i++)used.add(i);
+    res.push(c);
+  }
+  return res;
+}
+
+/* Removes day words ("کل", "پرسوں", "دو دن پہلے", "پچھلے ہفتے") and returns the day offset */
+function stripDay(toks){
+  let off=0;
+  const out=[];
+  for(let i=0;i<toks.length;i++){
+    const t=toks[i];
+    if(t==='پرسوں'){off=-2;continue}
+    if(t==='آج')continue;
+    if(t==='کل'&&!toks.some(x=>QBAL.includes(x))){off=-1;continue}
+    if(isNum(t)&&toks[i+1]==='دن'&&toks[i+2]==='پہلے'){off=-tokVal(t);i+=2;continue}
+    if(t==='پچھلے'&&(toks[i+1]==='ہفتے'||toks[i+1]==='ہفتہ')){off=-7;i++;continue}
+    if(t==='دن'||t==='پہلے')continue;
+    out.push(t);
+  }
+  return {toks:out,off};
+}
+
+/* Splits one customer's words into entries: "اور" and commas separate entries */
+function parseEntries(toks){
+  const segs=[[]];
+  toks.forEach(t=>{if(BOUND.includes(t))segs.push([]);else segs[segs.length-1].push(t)});
+  const entries=[];
+  let prevType='debt';
+  for(const sg of segs){
+    const groups=numberGroups(sg);
+    const qtyStarts=new Set(groups.filter(g=>UNITS.includes(sg[g.end+1])).map(g=>g.start));
+    const amtGroups=groups.filter(g=>!qtyStarts.has(g.start));
+    const rupee=amtGroups.filter(g=>String(sg[g.end+1]||'').startsWith('روپ'));
+    const use=rupee.length?rupee:amtGroups;
+    const amount=use.reduce((s,g)=>s+g.value,0);
+    const hasPay=sg.some(t=>PAY.includes(t)),hasDebt=sg.some(t=>DEBT.includes(t));
+    const type=hasDebt?'debt':hasPay?'payment':prevType;
+    prevType=type;
+    if(amount>0){
+      const used=i=>groups.some(g=>i>=g.start&&i<=g.end);
+      const note=clean(sg.filter((t,i)=>!used(i)&&!STOP.includes(t)&&!t.startsWith('روپ')&&!isNum(t)&&!UNITS.includes(t)).join(' '));
+      entries.push({type,amount,note});
+    }
+  }
+  return entries;
+}
+
+/* Main parser. Returns either a query or a list of groups, one per customer. */
+function parseSpoken(text,ctx={names:[]}){
+  const raw=String(text??'').replace(/[،,]/g,' | ').replace(/[۔.!?؟]/g,' ');
+  const tk=raw.split(/\s+/).filter(Boolean);
+  const hasNum=tk.some(isNum);
+  const hasTx=tk.some(t=>PAY.includes(t)||DEBT.includes(t));
+  const hasQBal=tk.some(t=>QBAL.includes(t));
+  const hasQFull=tk.some(t=>QFULL.includes(t));
+  const names=ctx.names||[];
+
+  const spans=[];
+  const claimed=new Array(tk.length).fill(false);
+  for(const k of findAllNames(tk,names)){
+    spans.push({s:k.start,e:k.start+k.len,name:k.name});
+    for(let i=k.start;i<k.start+k.len;i++)claimed[i]=true;
+  }
+  for(let m=0;m<tk.length;m++){
+    if(!SPLIT.includes(tk[m])||claimed[m])continue;
+    let s=m;
+    while(s-1>=0&&!claimed[s-1]&&!BOUND.includes(tk[s-1])&&!STOP.includes(tk[s-1])&&!isNum(tk[s-1])&&!SPLIT.includes(tk[s-1])&&m-s<3)s--;
+    if(s===m)continue;
+    spans.push({s,e:m+1,name:clean(tk.slice(s,m).join(' '))});
+    for(let i=s;i<=m;i++)claimed[i]=true;
+  }
+  spans.sort((a,b)=>a.s-b.s);
+
+  if(!hasNum&&!hasTx&&(hasQBal||hasQFull||tk.some(t=>t==='آج'))){
+    const name=spans.length?spans[0].name:'';
+    return {intent:'query',name,today:tk.includes('آج'),full:hasQFull&&!hasQBal};
+  }
+
+  const chunks=[];
+  if(!spans.length){
+    const g0=numberGroups(tk)[0];
+    const nm=g0&&g0.start>0?clean(tk.slice(0,Math.min(g0.start,3)).filter(t=>!STOP.includes(t)&&!isNum(t)).join(' ')):'';
+    chunks.push({name:nm,toks:g0?tk.slice(g0.start):tk});
+  }else{
+    spans.forEach((sp,i)=>{
+      const end=i+1<spans.length?spans[i+1].s:tk.length;
+      chunks.push({name:sp.name,toks:tk.slice(sp.e,end)});
+    });
+    if(spans[0].s>0)chunks[0].toks=[...tk.slice(0,spans[0].s),...chunks[0].toks];
+  }
+
+  const groups=[];
+  let lastName='';
+  for(const ch of chunks){
+    const {toks,off}=stripDay(ch.toks);
+    const entries=parseEntries(toks).map(e=>({...e,day:dayKey(off)}));
+    const name=ch.name||lastName;
+    if(ch.name)lastName=ch.name;
+    if(entries.length)groups.push({name,entries});
+  }
+  return {intent:'entry',groups};
+}
+
+function sanitize(d){
+  if(!d||!Array.isArray(d.customers))return null;
+  const customers=[];
+  for(const c of d.customers){
+    const name=clean(c&&c.name);
+    if(!name)continue;
+    const transactions=(Array.isArray(c.transactions)?c.transactions:[]).map(t=>{
+      const created=t.created||t.date||new Date().toISOString();
+      const day=/^\d{4}-\d{2}-\d{2}$/.test(t.day||'')?t.day:(()=>{const x=new Date(t.date||created);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`})();
+      const note=clean(t.note||(Array.isArray(t.items)?t.items.map(i=>i.name).join(' '):''));
+      return {id:t.id||uid(),day,created,amount:Math.round(Number(t.amount)),type:t.type==='payment'?'payment':'debt',note};
+    }).filter(t=>t.amount>0);
+    customers.push({
+      id:c.id||uid(),
+      name,
+      photo:typeof c.photo==='string'&&c.photo.startsWith('data:image')?c.photo:'',
+      phone:clean(c.phone||''),
+      area:clean(c.area||''),
+      fav:!!c.fav,
+      transactions
+    });
+  }
+  return {customers};
+}
+
+/* ===================== APP STATE AND STORAGE ===================== */
+function load(){
+  for(const k of [DB,...PREV]){
+    try{const s=sanitize(JSON.parse(localStorage.getItem(k)));if(s)return s}catch(e){}
+  }
+  return {customers:[]};
+}
+let data=load();
+let mType='debt',pending=null,openId=null,lastAction=null,undoTimer=null;
+
+function persist(){
+  try{localStorage.setItem(DB,JSON.stringify(data));return true}
+  catch(e){toast('فون میں جگہ کم ہے، ڈیٹا محفوظ نہیں ہو سکا');return false}
+}
+function commit(){if(persist())renderAll()}
+const balance=c=>c.transactions.reduce((s,t)=>s+(t.type==='debt'?t.amount:-t.amount),0);
+function totals(c){
+  let d=0,p=0;
+  c.transactions.forEach(t=>{if(t.type==='debt')d+=t.amount;else p+=t.amount});
+  return {d,p};
+}
+const byId=id=>data.customers.find(c=>c.id===id);
+const findByName=name=>{const k=norm(name);return data.customers.find(c=>norm(c.name)===k)};
+const txSort=(a,b)=>a.day.localeCompare(b.day)||a.created.localeCompare(b.created);
+const sortedTx=c=>c.transactions.slice().sort(txSort);
+function similar(name){
+  const k=norm(name);
+  if(!k)return[];
+  const f=k.split(' ')[0];
+  return data.customers.filter(c=>{
+    const m=norm(c.name);
+    return m!==k&&(m.includes(k)||k.includes(m)||m.split(' ')[0]===f);
+  }).slice(0,5);
+}
+function todayTotals(){
+  const today=dayKey(0);
+  let d=0,p=0;
+  data.customers.forEach(c=>c.transactions.forEach(t=>{
+    if(t.day===today){if(t.type==='debt')d+=t.amount;else p+=t.amount}
+  }));
+  return {d,p};
+}
+
+/* Saves entries for one customer. Creates the customer if needed. */
+function addEntries(name,entries){
+  name=clean(name);
+  if(!name){toast('گاہک کا نام لکھیں');return null}
+  const ok=entries.filter(e=>e.amount>0);
+  if(!ok.length){toast('درست رقم لکھیں');return null}
+  let c=findByName(name);
+  if(!c){
+    c={id:uid(),name,photo:'',phone:'',area:'',fav:false,transactions:[]};
+    data.customers.push(c);
+  }
+  const ids=ok.map(e=>{
+    const id=uid();
+    c.transactions.push({id,day:e.day||dayKey(0),created:new Date().toISOString(),amount:Math.round(e.amount),type:e.type==='payment'?'payment':'debt',note:clean(e.note||'')});
+    return id;
+  });
+  return {c,ids};
+}
+/* Saves several customers at once, then offers undo */
+function addGroups(groups){
+  const done=[];
+  let count=0;
+  for(const g of groups){
+    const r=addEntries(g.name,g.entries);
+    if(r){done.push({cid:r.c.id,ids:r.ids});count+=r.ids.length}
+  }
+  if(!done.length||!persist())return null;
+  lastAction=done;
+  showUndo(`${count} اندراج محفوظ ہو گئے`);
+  renderAll();
+  return done;
+}
+function undoLast(){
+  if(!lastAction)return;
+  for(const a of lastAction){
+    const c=byId(a.cid);
+    if(c)c.transactions=c.transactions.filter(t=>!a.ids.includes(t.id));
+  }
+  lastAction=null;
+  hideUndo();
+  commit();
+  toast('واپس ہو گیا');
+}
+function showUndo(text){
+  $('undoText').textContent=text;
+  $('undo').classList.remove('hidden');
+  clearTimeout(undoTimer);
+  undoTimer=setTimeout(hideUndo,8000);
+}
+function hideUndo(){$('undo').classList.add('hidden')}
+
+/* ===================== SPEECH AND TEXT ===================== */
+function speak(text){
+  toast(text);
+  if(!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ur-PK';
+  u.rate=0.9;
+  const vs=speechSynthesis.getVoices();
+  const v=vs.find(x=>/^ur/i.test(x.lang))||vs.find(x=>/^hi/i.test(x.lang));
+  if(v)u.voice=v;
+  speechSynthesis.speak(u);
+}
+function balanceText(c){
+  const b=balance(c);
+  if(b>0)return `بقایا ${toWords(b)} روپے۔`;
+  if(b<0)return `آپ کے پاس ${toWords(-b)} روپے اضافی جمع ہیں۔`;
+  return 'کوئی بقایا نہیں۔';
+}
+function summaryText(c){
+  const {d,p}=totals(c);
+  return `${c.name}۔ کل ادھار ${toWords(d)} روپے۔ آج تک جمع کرائے ${toWords(p)} روپے۔ ${balanceText(c)}`;
+}
+function ordinal(i){return ORD[i]||('نمبر '+(i+1))}
+function entrySpeech(e,i){
+  const when=e.day?dayLabel(e.day,true):'';
+  return `${ordinal(i)}: ${when?when+'، ':''}${e.type==='debt'?'ادھار':'وصولی'}${e.note?'، '+e.note:''}، ${toWords(e.amount)} روپے۔`;
+}
+function detailSpeech(c){
+  const list=sortedTx(c).map((t,i)=>entrySpeech(t,i)).join(' ');
+  return `${c.name}۔ ${list||'ابھی کوئی اندراج نہیں۔'} ${balanceText(c)}`;
+}
+function confirmSpeech(groups){
+  const body=groups.map(g=>`${g.name||'نام واضح نہیں'}۔ ${g.entries.map((e,i)=>e.amount>0?entrySpeech(e,i):`${ordinal(i)} کی رقم واضح نہیں۔`).join(' ')}`).join(' ');
+  return `${body} ہاں کہیں تو محفوظ ہوگا، نہیں کہیں تو منسوخ۔`;
+}
+function answerQuery(p){
+  if(p.name){
+    const c=findByName(p.name);
+    if(!c){speak(`${p.name} نام کا کھاتہ نہیں ملا`);return}
+    speak(p.full?detailSpeech(c):summaryText(c));
+    return;
+  }
+  if(p.today){
+    const t=todayTotals();
+    speak(`آج ادھار ${toWords(t.d)} روپے، آج وصولی ${toWords(t.p)} روپے۔`);
+    return;
+  }
+  const due=data.customers.reduce((s,c)=>{const b=balance(c);return b>0?s+b:s},0);
+  speak(`کل بقایا ${toWords(due)} روپے، کل ${toWords(data.customers.length)} گاہک۔`);
+}
+let tt;
+function toast(s){
+  const t=$('toast');
+  t.textContent=s;
+  t.style.display='block';
+  clearTimeout(tt);
+  tt=setTimeout(()=>t.style.display='none',3500);
+}
+function toggleGroup(id,val){
+  document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle('on',b.dataset.type===val));
+}
+
+/* ===================== RENDERING ===================== */
+const COLORS=['#0f766e','#7c3aed','#b45309','#be185d','#1d4ed8','#4d7c0f'];
+const colorOf=name=>{let h=0;for(const ch of name)h=(h*31+ch.charCodeAt(0))>>>0;return COLORS[h%COLORS.length]};
+function avatarBox(c){
+  const inner=c.photo?`<img src="${c.photo}" alt="">`:esc(c.name.charAt(0));
+  return `<div class="av" style="background:${c.photo?'#ddd':colorOf(c.name)}">${inner}</div>`;
+}
+function renderTotals(){
+  const due=data.customers.reduce((s,c)=>{const b=balance(c);return b>0?s+b:s},0);
+  $('totalDue').textContent=money(due);
+  $('customerCount').textContent=data.customers.length;
+}
+function renderBackupNote(){
+  const last=localStorage.getItem(BK_KEY);
+  const hasData=data.customers.some(c=>c.transactions.length);
+  const old=!last||(Date.now()-new Date(last).getTime())>7*864e5;
+  if(hasData&&old){
+    $('bkNote').classList.remove('hidden');
+    $('bkText').textContent=last?`آخری بیک اپ: ${new Date(last).toLocaleDateString('ur-PK')}۔ ہفتہ گزر گیا، نیا بیک اپ لیں۔`:'ابھی تک کوئی بیک اپ نہیں لیا گیا۔ ابھی لے لیں۔';
+  }else $('bkNote').classList.add('hidden');
+}
+function renderAreas(){
+  const sel=$('areaFilter');
+  const cur=sel.value;
+  const areas=[...new Set(data.customers.map(c=>c.area).filter(Boolean))].sort();
+  sel.innerHTML='<option value="">سب محلے</option>'+areas.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join('');
+  sel.value=areas.includes(cur)?cur:'';
+}
+function renderList(){
+  const q=norm($('search').value);
+  const area=$('areaFilter').value;
+  const list=data.customers
+    .filter(c=>norm(c.name).includes(q)&&(!area||c.area===area))
+    .sort((a,b)=>(b.fav-a.fav)||(balance(b)-balance(a))||a.name.localeCompare(b.name,'ur'));
+  $('list').innerHTML=list.length?list.map(c=>{
+    const b=balance(c);
+    const tag=b>0?'<span class="badge">بقایا</span>':b===0?'<span class="badge">صاف</span>':'<span class="badge">اضافی</span>';
+    const cls=b>0?'due':b===0?'small':'ok';
+    return `<div class="cust">${avatarBox(c)}<div class="info"><strong>${c.fav?'⭐ ':''}${esc(c.name)}${tag}</strong><span class="muted">${c.area?esc(c.area)+' • ':''}${c.transactions.length} اندراج</span></div>`+
+      `<div class="bal ${cls}">${money(Math.abs(b))}</div>`+
+      `<button class="sec" data-act="open" data-id="${c.id}">کھولیں</button>`+
+      `<button class="sec" data-act="speak" data-id="${c.id}">🔊</button></div>`;
+  }).join(''):`<p class="muted">${data.customers.length?'کوئی گاہک نہیں ملا':'ابھی کوئی گاہک شامل نہیں'}</p>`;
+}
+function renderDetail(){
+  const c=byId(openId);
+  if(!c){$('detail').classList.add('hidden');openId=null;return}
+  $('detail').classList.remove('hidden');
+  $('dAv').innerHTML=avatarBox(c);
+  $('dName').textContent=c.name;
+  const b=balance(c);
+  $('dBal').textContent=(b<0?'اضافی جمع: ':'بقایا: ')+money(Math.abs(b));
+  $('dBal').className='amount '+(b>0?'due':b<0?'ok':'');
+  $('favBtn').textContent=c.fav?'⭐ پسندیدہ ہے':'☆ پسندیدہ بنائیں';
+  const rows=sortedTx(c).map((t,i)=>
+    `<div class="entry"><span class="num">${i+1}</span><div class="info"><strong>${t.type==='debt'?'ادھار':'وصولی'}${t.note?' — '+esc(t.note):''}</strong><span class="muted">${dayLabel(t.day)}</span></div>`+
+    `<div class="bal ${t.type==='debt'?'due':'ok'}">${t.type==='debt'?'+':'−'}${money(t.amount)}</div><button class="red" data-act="deltx" data-tx="${t.id}">🗑</button></div>`
+  ).join('');
+  $('dTx').innerHTML=rows||'<p class="muted">ابھی کوئی اندراج نہیں</p>';
+}
+function renderToday(){
+  const t=todayTotals();
+  $('todayBox').textContent=`آج ادھار: ${money(t.d)}، آج وصولی: ${money(t.p)}`;
+}
+function renderAll(){
+  renderTotals();
+  renderBackupNote();
+  renderAreas();
+  renderList();
+  renderDetail();
+  renderToday();
+}
+
+/* ===================== VOICE CONFIRM ===================== */
+function renderConfirm(){
+  if(!pending)return;
+  $('cGroups').innerHTML=pending.groups.map((g,gi)=>{
+    const sim=findByName(g.name)?[]:similar(g.name);
+    const exact=findByName(g.name);
+    const rows=g.entries.map((e,i)=>
+      `<div class="entry"><span class="num">${i+1}</span><div class="info"><strong>${e.type==='debt'?'ادھار':'وصولی'}${e.note?' — '+esc(e.note):''}</strong><span class="muted">${e.day?dayLabel(e.day):''}</span></div>`+
+      `<div class="bal">${money(e.amount)}</div><button class="red" data-act="rmEntry" data-g="${gi}" data-i="${i}">✖</button></div>`).join('')||'<p class="muted">کوئی اندراج نہیں</p>';
+    return `<div class="group"><label>گاہک ${gi+1} کا نام</label>`+
+      `<input data-gname="${gi}" value="${esc(g.name)}" autocomplete="off">`+
+      `<div class="chips">${exact?`<span class="muted">موجودہ کھاتہ</span>`:''}${sim.map(c=>`<button data-act="pickName" data-g="${gi}" data-name="${esc(c.name)}">یہ ہیں: ${esc(c.name)}</button>`).join('')}</div>`+
+      rows+'</div>';
+  }).join('');
+}
+function showConfirm(p){
+  pending={groups:p.groups.map(g=>({name:g.name,entries:g.entries.map(e=>({...e}))}))};
+  $('confirm').classList.remove('hidden');
+  renderConfirm();
+  $('mic').textContent='🎙️ ہاں یا نہیں بولیں';
+  speak(confirmSpeech(pending.groups));
+  $('confirm').scrollIntoView({behavior:'smooth'});
+}
+function closeConfirm(){
+  pending=null;
+  $('confirm').classList.add('hidden');
+  $('heard').classList.add('hidden');
+  $('status').textContent='';
+  $('mic').textContent='🎙️ بولنے کے لیے دبائیں';
+}
+function confirmSave(){
+  if(!pending)return;
+  const bad=pending.groups.find(g=>!clean(g.name));
+  if(bad){toast('ہر گاہک کا نام لکھیں');return}
+  const done=addGroups(pending.groups);
+  if(!done)return;
+  const names=pending.groups.map(g=>g.name).join('، ');
+  closeConfirm();
+  const first=findByName(pending.groups[0]?.name||'');
+  speak(`محفوظ ہو گیا۔ ${names}۔ ${first?balanceText(first):''}`);
+}
+function handleParsed(p,heard){
+  $('heard').textContent='آپ نے کہا: '+heard;
+  $('heard').classList.remove('hidden');
+  if(p.intent==='query')return answerQuery(p);
+  if(!p.groups.length){speak('کوئی اندراج سمجھ نہیں آیا، دوبارہ بولیں یا دستی لکھیں');return}
+  const allKnown=p.groups.every(g=>g.name&&findByName(g.name)&&g.entries.every(e=>e.amount>0));
+  if($('autoSave').checked&&allKnown){
+    const done=addGroups(p.groups);
+    if(done){
+      closeConfirm();
+      speak(`محفوظ ہو گیا۔ ${confirmSpeech(p.groups).replace(' ہاں کہیں تو محفوظ ہوگا، نہیں کہیں تو منسوخ۔','')}`);
+    }
+    return;
+  }
+  showConfirm(p);
+}
+/* Voice answer while the confirm card is open */
+function handleYesNo(alts){
+  const txt=alts.join(' ');
+  if(NO.some(w=>txt.includes(w))){speak('ٹھیک ہے، منسوخ کر دیا');closeConfirm();return true}
+  if(YES.some(w=>txt.includes(w))){confirmSave();return true}
+  return false;
+}
+
+/* ===================== VOICE INPUT ===================== */
+const mic=$('mic');
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){
+  const rec=new SR();
+  rec.lang='ur-PK';
+  rec.continuous=false;
+  rec.interimResults=false;
+  rec.maxAlternatives=3;
+  rec.onstart=()=>{$('status').textContent='سن رہا ہوں... اب بولیں'};
+  rec.onresult=e=>{
+    const alts=[...e.results[0]].map(a=>a.transcript);
+    if(pending&&handleYesNo(alts)){$('status').textContent='';return}
+    const ctx={names:data.customers.map(c=>c.name)};
+    const parsed=alts.map(a=>({a,p:parseSpoken(a,ctx)}));
+    const pick=parsed.find(x=>x.p.intent==='query')||parsed.find(x=>x.p.groups&&x.p.groups.length)||parsed[0];
+    $('status').textContent='';
+    handleParsed(pick.p,alts[0]||'');
+  };
+  rec.onerror=e=>{
+    $('status').textContent=e.error==='no-speech'?'کچھ سنائی نہیں دیا، دوبارہ دبائیں':'وائس مسئلہ: '+e.error+'۔ انٹرنیٹ اور مائیک کی اجازت چیک کریں، یا دستی اندراج کریں۔';
+  };
+  rec.onend=()=>{mic.disabled=false;mic.textContent=pending?'🎙️ ہاں یا نہیں بولیں':'🎙️ بولنے کے لیے دبائیں'};
+  mic.onclick=()=>{
+    try{
+      mic.disabled=true;
+      mic.textContent='سن رہا ہے...';
+      rec.start();
+    }catch(err){
+      mic.disabled=false;
+      mic.textContent=pending?'🎙️ ہاں یا نہیں بولیں':'🎙️ بولنے کے لیے دبائیں';
+      toast('ذرا انتظار کریں، پھر دوبارہ دبائیں');
+    }
+  };
+}else{
+  mic.disabled=true;
+  $('status').textContent='اس براؤزر میں آواز کی سہولت نہیں۔ Android پر Chrome استعمال کریں، یا دستی اندراج کریں۔';
+}
+
+/* ===================== EVENTS ===================== */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('button');
+  if(!el)return;
+  if(el.closest('#mType')){mType=el.dataset.type;toggleGroup('mType',mType);return}
+  const a=el.dataset.act;
+  if(!a)return;
+  if(a==='open'){openId=el.dataset.id;fillDetailFields();renderDetail();$('detail').scrollIntoView({behavior:'smooth'})}
+  else if(a==='speak'){const c=byId(el.dataset.id||openId);if(c)speak(summaryText(c))}
+  else if(a==='detailSpeak'){const c=byId(openId);if(c)speak(detailSpeech(c))}
+  else if(a==='pickName'){
+    if(pending&&pending.groups[Number(el.dataset.g)]){pending.groups[Number(el.dataset.g)].name=el.dataset.name;renderConfirm()}
+  }
+  else if(a==='rmEntry'){
+    if(pending){
+      const g=pending.groups[Number(el.dataset.g)];
+      if(g){g.entries.splice(Number(el.dataset.i),1);if(!g.entries.length)pending.groups.splice(Number(el.dataset.g),1);renderConfirm();if(!pending.groups.length)closeConfirm()}
+    }
+  }
+  else if(a==='quick'){
+    const c=byId(openId);
+    if(!c)return;
+    const amt=Math.round(Number($('qAmt').value));
+    if(!(amt>0)){toast('درست رقم لکھیں');return}
+    addEntries(c.name,[{type:el.dataset.type,amount:amt,note:$('qNote').value,day:dayKey(0)}]);
+    persist();
+    $('qAmt').value='';$('qNote').value='';
+    renderAll();
+  }
+  else if(a==='photo')$('photoIn').click();
+  else if(a==='fav'){const c=byId(openId);if(c){c.fav=!c.fav;commit()}}
+  else if(a==='saveInfo'){
+    const c=byId(openId);
+    if(c){c.area=clean($('dArea').value);c.phone=$('dPhone').value.replace(/[^\d+]/g,'');commit();toast('معلومات محفوظ ہو گئیں')}
+  }
+  else if(a==='wa'){
+    const c=byId(openId);
+    if(!c)return;
+    const b=balance(c);
+    const msg=`${c.name} صاحب، آپ کا ${b>0?'بقایا '+toWords(b)+' روپے ہے':'کوئی بقایا نہیں ہے'}۔ شکریہ۔`;
+    let phone=c.phone.replace(/\D/g,'');
+    if(phone.startsWith('0'))phone='92'+phone.slice(1);
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,'_blank');
+  }
+  else if(a==='rename'){
+    const c=byId(openId);
+    if(!c)return;
+    const v=clean(prompt('نیا نام لکھیں',c.name)||'');
+    if(!v||v===c.name)return;
+    const dup=findByName(v);
+    if(dup&&dup!==c){toast('یہ نام پہلے سے موجود ہے');return}
+    c.name=v;
+    commit();
+  }
+  else if(a==='delcust'){
+    const c=byId(openId);
+    if(c&&confirm(`"${c.name}" کا پورا کھاتہ حذف ہو جائے گا۔ کیا آپ کو یقین ہے؟`)){
+      data.customers=data.customers.filter(x=>x.id!==c.id);
+      openId=null;
+      commit();
+    }
+  }
+  else if(a==='deltx'){
+    const c=byId(openId);
+    if(c&&confirm('یہ اندراج حذف کریں؟')){
+      c.transactions=c.transactions.filter(t=>t.id!==el.dataset.tx);
+      commit();
+    }
+  }
+});
+document.addEventListener('input',e=>{
+  if(e.target.dataset&&e.target.dataset.gname!==undefined&&pending){
+    const g=pending.groups[Number(e.target.dataset.gname)];
+    if(g)g.name=clean(e.target.value);
+  }
+});
+function fillDetailFields(){
+  const c=byId(openId);
+  if(!c)return;
+  $('dArea').value=c.area;
+  $('dPhone').value=c.phone;
+}
+
+$('cSave').onclick=confirmSave;
+$('cCancel').onclick=()=>{closeConfirm();toast('منسوخ ہو گیا')};
+
+$('mSave').onclick=()=>{
+  const r=addGroups([{name:$('mName').value,entries:[{type:mType,amount:Math.round(Number($('mAmount').value)),note:$('mNote').value,day:dayKey(0)}]}]);
+  if(!r)return;
+  ['mName','mAmount','mNote'].forEach(id=>$(id).value='');
+  toast('لین دین محفوظ ہو گیا');
+};
+
+$('todaySpeak').onclick=()=>{
+  const t=todayTotals();
+  speak(`آج ادھار ${toWords(t.d)} روپے، آج وصولی ${toWords(t.p)} روپے۔`);
+};
+
+$('photoIn').onchange=e=>{
+  const f=e.target.files[0];
+  e.target.value='';
+  const c=byId(openId);
+  if(!f||!c)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const s=Math.min(1,200/Math.max(img.width,img.height));
+      const cv=document.createElement('canvas');
+      cv.width=Math.round(img.width*s);
+      cv.height=Math.round(img.height*s);
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+      c.photo=cv.toDataURL('image/jpeg',0.7);
+      commit();
+      toast('تصویر محفوظ ہو گئی');
+    };
+    img.src=r.result;
+  };
+  r.readAsDataURL(f);
+};
+
+$('search').oninput=renderList;
+$('areaFilter').onchange=renderList;
+$('closeDetail').onclick=()=>{openId=null;renderDetail()};
+$('undoBtn').onclick=undoLast;
+
+$('autoSave').checked=localStorage.getItem(AUTO_KEY)==='1';
+$('autoSave').onchange=()=>localStorage.setItem(AUTO_KEY,$('autoSave').checked?'1':'0');
+
+function exportBackup(){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='voice-khata-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  localStorage.setItem(BK_KEY,new Date().toISOString());
+  renderBackupNote();
+  toast('بیک اپ تیار ہو گیا۔ فائل کو محفوظ جگہ رکھیں۔');
+}
+$('exportBtn').onclick=exportBackup;
+$('bkNow').onclick=exportBackup;
+$('importBtn').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=e=>{
+  const f=e.target.files[0];
+  e.target.value='';
+  if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    let s=null;
+    try{s=sanitize(JSON.parse(r.result))}catch(err){}
+    if(!s){toast('یہ درست وائس کھاتہ بیک اپ نہیں ہے');return}
+    if(!confirm(`بیک اپ میں ${s.customers.length} گاہک ہیں۔ موجودہ ڈیٹا کی جگہ یہ بیک اپ بحال کریں؟`))return;
+    data=s;
+    openId=null;
+    commit();
+    toast('بیک اپ بحال ہو گیا');
+  };
+  r.readAsText(f);
+};
+
+/* Install button: Chrome offers it only when the app meets install rules */
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredPrompt=e;
+  $('installBtn').classList.remove('hidden');
+});
+$('installBtn').onclick=async()=>{
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt=null;
+  $('installBtn').classList.add('hidden');
+};
+window.addEventListener('appinstalled',()=>$('installBtn').classList.add('hidden'));
+
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+toggleGroup('mType',mType);
+renderAll();
+</script>
+</body>
+</html>
