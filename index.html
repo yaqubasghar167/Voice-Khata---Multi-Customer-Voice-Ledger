@@ -3,172 +3,222 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14532d">
+<meta name="theme-color" content="#111827">
 <title>وائس کھاتہ</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{font-family:system-ui,"Noto Nastaliq Urdu","Noto Naskh Arabic",sans-serif;color:#17221a;background:#f4f7f4}
+:root{
+  --ink:#111827; --ink2:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+  --orange:#f97316; --orange2:#fb923c; --bg:#f5f5f4; --card:#ffffff;
+  --debt:#dc2626; --pay:#15803d; --exp:#7c3aed;
+  font-family:system-ui,"Noto Nastaliq Urdu","Noto Naskh Arabic",sans-serif;
+  color:var(--ink); background:var(--bg);
+}
 *{box-sizing:border-box}
-body{margin:0;padding-bottom:40px}
-header{background:#14532d;color:#fff;padding:18px 16px 20px;border-radius:0 0 22px 22px}
-h1{margin:0;font-size:25px}
-header p{margin:5px 0 0;color:#d9f5df;font-size:14px}
-main{max-width:720px;margin:auto;padding:14px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.card,.panel{background:#fff;border:1px solid #e2e9e3;border-radius:16px;padding:14px;box-shadow:0 2px 8px #1231}
-.panel{margin-top:13px}
-.panel h2{font-size:18px;margin:0 0 10px}
-.small{font-size:13px;color:#607064}
-.amount{font-size:24px;font-weight:750;margin-top:4px}
-button{font:inherit;border:0;border-radius:12px;padding:11px 14px;background:#166534;color:#fff;font-weight:650;cursor:pointer}
-button.sec{background:#e7f2e9;color:#14532d}
+body{margin:0;padding-bottom:48px}
+.top{background:var(--ink);color:#fff;padding:18px 16px 22px;border-bottom:4px solid var(--orange)}
+.top-row{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px}
+.top h1{margin:0;font-size:24px;flex:1}
+.top p{margin:4px 0 0;color:#d1d5db;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.panel h2{font-size:18px;margin:0 0 12px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.sec-head h2,.sec-head h3{margin:0;font-size:17px}
+h3{font-size:15px;margin:0}
+button{font:inherit;border:0;border-radius:12px;padding:11px 14px;background:var(--orange);color:#111;font-weight:700;cursor:pointer}
+button.ghost{background:#f3f4f6;color:var(--ink)}
+button.dark{background:var(--ink);color:#fff}
 button.red{background:#fee2e2;color:#991b1b}
-button.big{width:100%;padding:18px;font-size:19px;border-radius:16px}
+button.mic{width:100%;padding:20px;font-size:19px;border-radius:18px;background:var(--ink);color:#fff}
+button.mic:disabled{opacity:.55}
+button.chip{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;font-size:13px;padding:7px 10px;font-weight:600}
 button:disabled{opacity:.5}
-input,select{font:inherit;width:100%;padding:11px;border:1px solid #cbd8cd;border-radius:10px;background:#fff;margin:4px 0 10px}
-label{font-size:14px;color:#33463a}
+input,select{font:inherit;width:100%;padding:11px;border:1px solid #d1d5db;border-radius:10px;background:#fff;margin:4px 0 10px;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--orange2);border-color:var(--orange)}
+input.amt{width:130px;margin:0;text-align:left;font-weight:700}
+label{font-size:14px;color:#374151}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .row>*{flex:1 1 auto}
-.toggle{display:flex;gap:8px}
-.toggle button{flex:1;background:#eef2ef;color:#333}
-.toggle button.on{background:#166534;color:#fff}
-.muted{color:#657267;font-size:12px}
-.box{background:#f0f7f1;border-radius:12px;padding:11px;margin-top:9px;line-height:1.7}
-.notice{background:#fff7df;border:1px solid #f3df9b;padding:10px;border-radius:12px;font-size:13px;line-height:1.6;margin-top:10px}
-.cust,.entry{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #edf1ed}
-.cust:last-child,.entry:last-child{border:0}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px}
+.chk input{width:auto;margin:0}
+.muted{color:var(--muted);font-size:12px;line-height:1.7}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border-radius:14px;padding:12px;background:#f9fafb;border:1px solid var(--line);border-inline-start:5px solid var(--ink)}
+.tile.debt{border-inline-start-color:var(--debt)}
+.tile.pay{border-inline-start-color:var(--pay)}
+.tile.exp{border-inline-start-color:var(--exp)}
+.tile .tl{font-size:12px;color:var(--muted)}
+.tile .tv{font-size:19px;font-weight:800;margin-top:4px}
+.legend{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-start:6px}
+.legend .debt{background:var(--debt)}.legend .pay{background:var(--pay)}.legend .exp{background:var(--exp)}
+.chart{display:flex;gap:6px;align-items:flex-end;height:160px;padding-top:8px;border-bottom:1px solid var(--line)}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bars{display:flex;gap:2px;align-items:flex-end;height:130px}
+.bar{width:9px;border-radius:4px 4px 0 0;min-height:2px}
+.bar.debt{background:var(--debt)}.bar.pay{background:var(--pay)}.bar.exp{background:var(--exp)}
+.dl{font-size:10px;color:var(--muted);margin-top:6px;text-align:center;white-space:nowrap}
+.heard{background:#f9fafb;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px;line-height:1.7}
+.notice{background:#fff7ed;border:1px solid #fed7aa;padding:10px;border-radius:12px;font-size:13px;line-height:1.6;margin-top:10px}
+.confirm{background:#fffbf5;border:2px solid var(--orange)}
+.group{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;background:#fff}
+.entry{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #f1f1f1}
+.entry:last-child{border:0}
 .info{flex:1;min-width:0}
 .info strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bal{font-weight:750;white-space:nowrap}
-.due{color:#b91c1c}
-.ok{color:#166534}
-.cust button,.entry button{padding:8px 10px;font-size:13px}
-.av{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;overflow:hidden}
+.num{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.cust{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f1f1f1}
+.cust:last-child{border:0}
+.cust button{padding:8px 10px;font-size:13px}
+.av{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;overflow:hidden}
 .av img{width:100%;height:100%;object-fit:cover}
-.badge{font-size:11px;padding:2px 7px;border-radius:9px;background:#e5e7eb;color:#374151;margin-inline-start:6px}
-.num{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:#166534;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
-.group{border:1px solid #dfe7e0;border-radius:14px;padding:10px;margin-bottom:12px;background:#fbfdfb}
+.badge{font-size:11px;padding:2px 8px;border-radius:9px;background:#f3f4f6;color:#374151;margin-inline-start:6px;font-weight:600}
+.bal{font-weight:800;white-space:nowrap}
+.due{color:var(--debt)}
+.ok{color:var(--pay)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
-.chips button{background:#e7f2e9;color:#14532d;font-size:13px;padding:7px 10px}
-#toast{position:fixed;bottom:16px;left:16px;right:16px;background:#16351f;color:#fff;padding:12px;border-radius:12px;display:none;text-align:center;z-index:9;line-height:1.6}
-#undo{position:fixed;top:12px;left:12px;right:12px;background:#1f2937;color:#fff;padding:12px;border-radius:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:10}
-#undo button{background:#facc15;color:#111}
-#installBtn{background:#facc15;color:#111;width:100%;margin-top:10px}
-.hidden{display:none}
+.overlay{position:fixed;inset:0;background:rgba(17,24,39,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:16px;max-height:92vh;overflow:auto}
+.disp{font-size:34px;font-weight:800;text-align:left;padding:10px 12px;background:#f9fafb;border-radius:12px;border:1px solid var(--line);margin:8px 0 12px;direction:ltr}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.keys button{padding:16px 0;font-size:22px;background:#f3f4f6;color:var(--ink)}
+.keys button.fn{background:#fed7aa}
+#undo{position:fixed;top:12px;left:12px;right:12px;background:var(--ink);color:#fff;padding:12px;border-radius:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:30}
+#undo button{background:var(--orange);color:#111}
+#toast{position:fixed;bottom:16px;left:16px;right:16px;background:var(--ink);color:#fff;padding:12px;border-radius:12px;display:none;text-align:center;z-index:40;line-height:1.6}
+#installBtn{background:var(--orange);color:#111;font-size:13px;padding:9px 12px}
+.hidden{display:none !important}
+@media (max-width:420px){.tile .tv{font-size:17px}}
 </style>
 </head>
 <body>
-<header>
-<h1>🎙️ وائس کھاتہ</h1>
-<p>بول کر حساب لکھیں، ہر گاہک کا الگ کھاتہ</p>
-<button id="installBtn" class="hidden">📲 فون پر ایپ انسٹال کریں</button>
+<header class="top">
+ <div class="top-row">
+  <div style="flex:1"><h1>وائس کھاتہ</h1><p>بول کر حساب، ہر اندراج کی تاریخ کے ساتھ</p></div>
+  <button id="installBtn" class="hidden">📲 انسٹال کریں</button>
+ </div>
 </header>
 <main>
-<div class="stats">
- <div class="card"><div class="small">کل بقایا</div><div class="amount" id="totalDue">0 روپے</div></div>
- <div class="card"><div class="small">کل گاہک</div><div class="amount" id="customerCount">0</div></div>
-</div>
 
-<div class="notice hidden" id="bkNote">
- <div id="bkText"></div>
- <div class="row" style="margin-top:8px"><button class="sec" id="bkNow">ابھی بیک اپ لیں</button></div>
-</div>
+<section class="panel">
+ <div class="sec-head"><h2>آج کا حساب</h2><button class="ghost" id="dashSpeak">🔊 سنائیں</button></div>
+ <div class="tiles" id="tiles"></div>
+ <div class="muted" style="margin-top:6px">منافع = آج کی وصولی − آج کا خرچ (نقد کا حساب)</div>
+ <div class="sec-head" style="margin-top:16px"><h3>پچھلے 7 دن</h3>
+  <span class="legend"><i class="debt"></i>ادھار <i class="pay"></i>وصولی <i class="exp"></i>خرچ</span></div>
+ <div class="chart" id="chart"></div>
+</section>
 
 <section class="panel">
  <h2>🎤 بول کر اندراج</h2>
- <button class="big" id="mic">🎙️ بولنے کے لیے دبائیں</button>
- <div class="muted" style="margin-top:7px">
-  ایک ہی بار میں کئی گاہک بولیں: "محمد یعقوب نے 500 کا سودا لیا، عمران نے 500 جمع کرایا، فہیم نے 200 ادھار لیا"۔
-  دن بھی بولیں: "کل"، "پرسوں"، "دو دن پہلے"۔ پہلے ایپ سنائے گی، پھر آپ "ہاں" یا "نہیں" کہیں۔
+ <button class="mic" id="mic">🎙️ بولنے کے لیے دبائیں</button>
+ <div class="row" style="margin-top:10px">
+  <button class="ghost" id="openPad">🔢 نمبر پیڈ سے لکھیں</button>
+  <button class="ghost" id="expAdd">🧾 خرچ درج کریں</button>
  </div>
- <label class="row" style="margin-top:10px"><input type="checkbox" id="autoSave" style="width:auto;margin:0"> <span>بھروسے والے اندراج خودکار محفوظ کریں (واپس کا بٹن ساتھ ہوگا)</span></label>
+ <div class="muted" style="margin-top:8px">مثال: "محمد حمزہ سے 500 وصول کیا، محمد عمران کو 200 ادھار دیا"۔ تاریخ خودکار لگتی ہے اور ایپ سنا کر پوچھتی ہے۔</div>
+ <label class="chk"><input type="checkbox" id="autoSave"> بھروسے والے اندراج خودکار محفوظ کریں (واپس کا بٹن ساتھ ہوگا)</label>
  <div class="muted" id="status"></div>
- <div id="heard" class="box hidden"></div>
-
- <div id="confirm" class="panel hidden">
+ <div id="heard" class="heard hidden"></div>
+ <div id="confirm" class="panel confirm hidden">
   <h2>تصدیق کریں</h2>
-  <div id="cGroups"></div>
-  <div class="row" style="margin-top:12px"><button id="cSave">✅ ہاں، محفوظ کریں</button><button class="sec" id="cCancel">❌ نہیں، منسوخ</button></div>
+  <div class="muted">رقم یا تاریخ غلط ہو تو اسی خانے میں درست کریں۔ "ادھار ↔" یا "وصولی ↔" سے قسم بدلیں۔</div>
+  <div id="cGroups" style="margin-top:10px"></div>
+  <div class="row" style="margin-top:12px"><button id="cSave">✅ ہاں، محفوظ کریں</button><button class="ghost" id="cCancel">❌ نہیں، منسوخ</button></div>
  </div>
-</section>
-
-<section class="panel">
- <h2>✍️ دستی اندراج</h2>
- <label>گاہک کا نام</label>
- <input id="mName" autocomplete="off" placeholder="مثلاً عبداللہ">
- <label>رقم (روپے)</label>
- <input id="mAmount" type="number" inputmode="numeric" min="1" step="1" placeholder="مثلاً 400">
- <div class="toggle" id="mType"><button data-type="debt">ادھار</button><button data-type="payment">وصولی</button></div>
- <label style="display:block;margin-top:10px">تفصیل (اختیاری)</label>
- <input id="mNote" autocomplete="off" placeholder="مثلاً کینو، امرود، آلو">
- <button id="mSave">محفوظ کریں</button>
-</section>
-
-<section class="panel">
- <h2>📅 آج کا خلاصہ</h2>
- <div class="row"><button class="sec" id="todaySpeak">🔊 آج کا خلاصہ سنائیں</button></div>
- <div class="box" id="todayBox"></div>
 </section>
 
 <section class="panel">
  <h2>👥 گاہکوں کے کھاتے</h2>
  <div class="row">
-  <input id="search" placeholder="گاہک تلاش کریں..." autocomplete="off">
+  <input id="search" placeholder="گاہک تلاش کریں" autocomplete="off">
   <select id="areaFilter" style="flex:0 0 150px"></select>
  </div>
- <div class="muted">بقایا والے اوپر ہیں۔ سرخ = بقایا، سبز = اضافی جمع، گرے = حساب صاف۔ ⭐ پسندیدہ گاہک۔</div>
- <div id="list"></div>
+ <div class="muted">سرخ = بقایا، سبز = اضافی جمع، گرے = حساب صاف۔ ⭐ پسندیدہ گاہک اوپر۔</div>
+ <div id="list" style="margin-top:6px"></div>
 </section>
 
 <section class="panel hidden" id="detail">
- <div class="row"><div id="dAv" style="flex:0 0 52px"></div><h2 id="dName" style="margin:0;flex:1"></h2><button class="sec" id="closeDetail">واپس</button></div>
- <div class="amount" id="dBal"></div>
- <div class="row" style="margin-top:8px">
-  <button class="sec" data-act="photo">📷 تصویر</button>
-  <button class="sec" data-act="fav" id="favBtn">⭐ پسندیدہ</button>
-  <button class="sec" data-act="speak">🔊 مختصر</button>
-  <button class="sec" data-act="detailSpeak">📜 پورا کھاتہ سنائیں</button>
-  <button class="sec" data-act="wa">📱 واٹس ایپ یاد دہانی</button>
-  <button class="sec" data-act="rename">✏️ نام</button>
+ <div class="row"><div id="dAv" style="flex:0 0 52px"></div><h2 id="dName" style="margin:0;flex:1"></h2><button class="ghost" id="closeDetail">بند کریں</button></div>
+ <div class="bal" id="dBal" style="font-size:22px;margin:10px 0"></div>
+ <div class="row">
+  <button class="ghost" data-act="photo">📷 تصویر</button>
+  <button class="ghost" data-act="fav" id="favBtn">⭐ پسندیدہ</button>
+  <button class="ghost" data-act="speak">🔊 مختصر</button>
+  <button class="ghost" data-act="detailSpeak">📜 پورا کھاتہ سنائیں</button>
+  <button class="ghost" data-act="wa">📱 واٹس ایپ یاد دہانی</button>
+  <button class="ghost" data-act="rename">✏️ نام</button>
   <button class="red" data-act="delcust">🗑 کھاتہ حذف</button>
  </div>
  <input type="file" id="photoIn" accept="image/*" class="hidden">
- <div class="row">
+ <div class="row" style="margin-top:10px">
   <input id="dArea" placeholder="محلہ / گلی" autocomplete="off">
   <input id="dPhone" placeholder="فون نمبر (واٹس ایپ کے لیے)" inputmode="tel" autocomplete="off">
  </div>
- <button class="sec" data-act="saveInfo">معلومات محفوظ کریں</button>
+ <button class="ghost" data-act="saveInfo">معلومات محفوظ کریں</button>
  <div class="row" style="margin-top:12px">
   <input id="qAmt" type="number" inputmode="numeric" placeholder="رقم" style="flex:1">
   <input id="qNote" autocomplete="off" placeholder="تفصیل (اختیاری)" style="flex:2">
  </div>
  <div class="row">
   <button data-act="quick" data-type="debt">➕ ادھار لکھیں</button>
-  <button class="sec" data-act="quick" data-type="payment">💰 وصولی لکھیں</button>
+  <button class="dark" data-act="quick" data-type="payment">💰 وصولی لکھیں</button>
  </div>
  <div id="dTx" style="margin-top:10px"></div>
 </section>
 
 <section class="panel">
+ <h2>🧾 خرچ کی فہرست</h2>
+ <div id="expList"></div>
+</section>
+
+<section class="panel">
  <h2>ڈیٹا کی حفاظت</h2>
- <div class="notice">آپ کا ڈیٹا اسی فون کے براؤزر میں محفوظ ہے۔ فون بدلنے یا براؤزر کا ڈیٹا صاف کرنے سے پہلے بیک اپ ضرور لیں۔ بیک اپ فائل Google Drive میں رکھیں۔</div>
+ <div class="notice">آپ کا ڈیٹا اسی فون میں محفوظ ہے۔ فون بدلنے یا براؤزر کا ڈیٹا صاف کرنے سے پہلے بیک اپ ضرور لیں۔</div>
  <div class="row" style="margin-top:10px">
-  <button class="sec" id="exportBtn">بیک اپ ڈاؤن لوڈ کریں</button>
-  <button class="sec" id="importBtn">بیک اپ بحال کریں</button>
+  <button class="ghost" id="exportBtn">بیک اپ ڈاؤن لوڈ کریں</button>
+  <button class="ghost" id="importBtn">بیک اپ بحال کریں</button>
   <input class="hidden" type="file" id="fileInput" accept="application/json,.json">
  </div>
 </section>
-<p class="muted">وائس کھاتہ • ورژن 4 • محفوظ کرنے سے پہلے ایپ جو سنائے وہ ضرور سنیں۔</p>
+<p class="muted" style="text-align:center;margin-top:14px">وائس کھاتہ • ورژن 5</p>
 </main>
+
+<div id="pad" class="overlay hidden">
+ <div class="sheet">
+  <div class="sec-head"><h2 id="padTitle">نیا اندراج</h2><button class="ghost" id="padClose">بند</button></div>
+  <div class="toggle-row" id="pType" style="display:flex;gap:8px;margin-bottom:10px">
+   <button class="ghost" data-type="debt">ادھار</button>
+   <button class="ghost" data-type="payment">وصولی</button>
+   <button class="ghost" data-type="expense">خرچ</button>
+  </div>
+  <div id="pNameRow">
+   <label>گاہک کا نام</label>
+   <input id="pName" autocomplete="off" placeholder="نام لکھیں یا نیچے سے چنیں">
+   <div class="chips" id="pChips"></div>
+  </div>
+  <div class="disp" id="pDisp">0</div>
+  <div class="keys" id="padKeys">
+   <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+   <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+   <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+   <button class="fn" data-k="C">C</button><button data-k="0">0</button><button class="fn" data-k="⌫">⌫</button>
+  </div>
+  <label style="margin-top:10px;display:block">تفصیل (اختیاری)</label>
+  <input id="pNote" autocomplete="off" placeholder="مثلاً آلو، پیاز، مال کی خریداری">
+  <div class="row" style="margin-top:6px"><button id="padSave">✅ محفوظ کریں</button><button class="ghost" id="padCancel">منسوخ</button></div>
+ </div>
+</div>
+
 <div id="undo" class="hidden"><span id="undoText"></span><button id="undoBtn">واپس</button></div>
 <div id="toast"></div>
-
 <script>
+
 /* ===================== PURE LOGIC (tested separately) ===================== */
 const $=id=>document.getElementById(id);
-const DB='voiceKhataDataV4', PREV=['voiceKhataDataV3','voiceKhataDataV2','voiceKhataDataV1'], BK_KEY='voiceKhataLastBackup', AUTO_KEY='voiceKhataAuto';
 
 const N=['صفر','ایک','دو','تین','چار','پانچ','چھ','سات','آٹھ','نو','دس','گیارہ','بارہ','تیرہ','چودہ','پندرہ','سولہ','سترہ','اٹھارہ','انیس','بیس','اکیس','بائیس','تیئس','چوبیس','پچیس','چھبیس','ستائیس','اٹھائیس','انتیس','تیس','اکتیس','بتیس','تینتیس','چونتیس','پینتیس','چھتیس','سینتیس','اڑتیس','انتالیس','چالیس','اکتالیس','بیالیس','تینتالیس','چوالیس','پینتالیس','چھیالیس','سینتالیس','اڑتالیس','انچاس','پچاس','اکاون','باون','ترپن','چون','پچپن','چھپن','ستاون','اٹھاون','انسٹھ','ساٹھ','اکسٹھ','باسٹھ','تریسٹھ','چونسٹھ','پینسٹھ','چھیاسٹھ','سڑسٹھ','اڑسٹھ','انہتر','ستر','اکہتر','بہتر','تہتر','چوہتر','پچہتر','چھہتر','ستتر','اٹھتر','اناسی','اسی','اکیاسی','بیاسی','تراسی','چوراسی','پچاسی','چھیاسی','ستاسی','اٹھاسی','نواسی','نوے','اکانوے','بانوے','ترانوے','چورانوے','پچانوے','چھیانوے','ستانوے','اٹھانوے','ننانوے'];
 const VAL={'اک':1}; N.forEach((w,i)=>{if(i>0)VAL[w]=i});
@@ -181,6 +231,7 @@ const PAY=['واپس','جمع','ادا','دیے','دیئے','لوٹا','لوٹا
 const DEBT=['ادھار','قرض','سودا','سودے','خریدا'];
 const PAY_STRONG=['واپس','جمع','ادا','وصول','وصولا','کرایا','کرائے','کرائی','لوٹایا','لوٹا','لوٹائے'];
 const GIVE=['دیے','دیئے','دیا'];
+const EXP_WORDS=['خرچ','خرچہ','خریداری'];
 const SPLIT=['نے','کو','سے'];
 const BOUND=['|','اور'];
 const UNITS=['کلو','کلوگرام','درجن','پاؤ','گرام','عدد'];
@@ -334,6 +385,12 @@ function parseSpoken(text,ctx={names:[]}){
   const hasQBal=tk.some(t=>QBAL.includes(t));
   const hasQFull=tk.some(t=>QFULL.includes(t));
   const names=ctx.names||[];
+  if(!hasQBal&&!hasQFull&&tk.some(t=>EXP_WORDS.includes(t))&&!findAllNames(tk,names).length){
+    const {toks,off}=stripDay(tk.filter(t=>!EXP_WORDS.includes(t)&&t!=='|'));
+    const g=numberGroups(toks);
+    const amt=g.filter(x=>String(toks[x.end+1]||'').startsWith('روپ')).reduce((s,x)=>s+x.value,0)||g.reduce((s,x)=>s+x.value,0);
+    return {intent:'expense',entries:[{amount:amt,day:dayKey(off),note:''}]};
+  }
 
   const spans=[];
   const claimed=new Array(tk.length).fill(false);
@@ -405,21 +462,26 @@ function sanitize(d){
       transactions
     });
   }
-  return {customers};
+  const expenses=(Array.isArray(d.expenses)?d.expenses:[]).map(x=>({id:x.id||uid(),day:/^\d{4}-\d{2}-\d{2}$/.test(x.day||'')?x.day:dayKey(0),created:x.created||new Date().toISOString(),amount:Math.round(Number(x.amount)),note:clean(x.note||'')})).filter(x=>x.amount>0);
+  return {customers,expenses};
 }
+
 
 /* ===================== APP STATE AND STORAGE ===================== */
+const DB5='voiceKhataDataV5', PREV5=['voiceKhataDataV4','voiceKhataDataV3','voiceKhataDataV2','voiceKhataDataV1'];
+const BK_KEY='voiceKhataLastBackup', AUTO_KEY='voiceKhataAuto';
+
 function load(){
-  for(const k of [DB,...PREV]){
+  for(const k of [DB5,...PREV5]){
     try{const s=sanitize(JSON.parse(localStorage.getItem(k)));if(s)return s}catch(e){}
   }
-  return {customers:[]};
+  return {customers:[],expenses:[]};
 }
 let data=load();
-let mType='debt',pending=null,openId=null,lastAction=null,undoTimer=null;
+let mType='debt', pending=null, openId=null, lastAction=null, undoTimer=null, padState=null;
 
 function persist(){
-  try{localStorage.setItem(DB,JSON.stringify(data));return true}
+  try{localStorage.setItem(DB5,JSON.stringify(data));return true}
   catch(e){toast('فون میں جگہ کم ہے، ڈیٹا محفوظ نہیں ہو سکا');return false}
 }
 function commit(){if(persist())renderAll()}
@@ -442,16 +504,20 @@ function similar(name){
     return m!==k&&(m.includes(k)||k.includes(m)||m.split(' ')[0]===f);
   }).slice(0,5);
 }
-function todayTotals(){
-  const today=dayKey(0);
+/* Totals for one day: udhaar, payments, expenses, cash profit */
+function dayTotals(day){
   let d=0,p=0;
   data.customers.forEach(c=>c.transactions.forEach(t=>{
-    if(t.day===today){if(t.type==='debt')d+=t.amount;else p+=t.amount}
+    if(t.day===day){if(t.type==='debt')d+=t.amount;else p+=t.amount}
   }));
-  return {d,p};
+  const x=data.expenses.filter(e=>e.day===day).reduce((s,e)=>s+e.amount,0);
+  return {d,p,x,profit:p-x};
+}
+function totalDue(){
+  return data.customers.reduce((s,c)=>{const b=balance(c);return b>0?s+b:s},0);
 }
 
-/* Saves entries for one customer. Creates the customer if needed. */
+/* Saves entries for one or more customers and offers undo */
 function addEntries(name,entries){
   name=clean(name);
   if(!name){toast('گاہک کا نام لکھیں');return null}
@@ -469,7 +535,6 @@ function addEntries(name,entries){
   });
   return {c,ids};
 }
-/* Saves several customers at once, then offers undo */
 function addGroups(groups){
   const done=[];
   let count=0;
@@ -478,17 +543,29 @@ function addGroups(groups){
     if(r){done.push({cid:r.c.id,ids:r.ids});count+=r.ids.length}
   }
   if(!done.length||!persist())return null;
-  lastAction=done;
+  lastAction={cust:done,exp:[]};
   showUndo(`${count} اندراج محفوظ ہو گئے`);
   renderAll();
   return done;
 }
+function addExpense(amount,note,day){
+  amount=Math.round(Number(amount));
+  if(!(amount>0)){toast('درست رقم لکھیں');return null}
+  const id=uid();
+  data.expenses.push({id,day:day||dayKey(0),created:new Date().toISOString(),amount,note:clean(note||'')});
+  if(!persist())return null;
+  lastAction={cust:[],exp:[id]};
+  showUndo(`خرچ ${money(amount)} محفوظ ہو گیا`);
+  renderAll();
+  return id;
+}
 function undoLast(){
   if(!lastAction)return;
-  for(const a of lastAction){
+  for(const a of lastAction.cust){
     const c=byId(a.cid);
     if(c)c.transactions=c.transactions.filter(t=>!a.ids.includes(t.id));
   }
+  data.expenses=data.expenses.filter(x=>!lastAction.exp.includes(x.id));
   lastAction=null;
   hideUndo();
   commit();
@@ -526,9 +603,9 @@ function summaryText(c){
   return `${c.name}۔ کل ادھار ${toWords(d)} روپے۔ آج تک جمع کرائے ${toWords(p)} روپے۔ ${balanceText(c)}`;
 }
 function ordinal(i){return ORD[i]||('نمبر '+(i+1))}
+/* Every entry speaks its full date: "پہلا، بائیس دسمبر دو ہزار چھبیس، ادھار، پانچ سو روپے" */
 function entrySpeech(e,i){
-  const when=e.day?dayLabel(e.day,true):'';
-  return `${ordinal(i)}: ${when?when+'، ':''}${e.type==='debt'?'ادھار':'وصولی'}${e.note?'، '+e.note:''}، ${toWords(e.amount)} روپے۔`;
+  return `${ordinal(i)}: ${dayLabel(e.day,true)}، ${e.type==='debt'?'ادھار':'وصولی'}${e.note?'، '+e.note:''}، ${toWords(e.amount)} روپے۔`;
 }
 function detailSpeech(c){
   const list=sortedTx(c).map((t,i)=>entrySpeech(t,i)).join(' ');
@@ -538,6 +615,11 @@ function confirmSpeech(groups){
   const body=groups.map(g=>`${g.name||'نام واضح نہیں'}۔ ${g.entries.map((e,i)=>e.amount>0?entrySpeech(e,i):`${ordinal(i)} کی رقم واضح نہیں۔`).join(' ')}`).join(' ');
   return `${body} ہاں کہیں تو محفوظ ہوگا، نہیں کہیں تو منسوخ۔`;
 }
+function dashboardSpeech(){
+  const today=dayKey(0), t=dayTotals(today);
+  const profit=t.profit>=0?`آج کا منافع ${toWords(t.profit)} روپے`:`آج کا نقصان ${toWords(-t.profit)} روپے`;
+  return `آج ${dayLabel(today,true)}۔ آج کا ادھار ${toWords(t.d)} روپے۔ آج کی وصولی ${toWords(t.p)} روپے۔ آج کا خرچ ${toWords(t.x)} روپے۔ ${profit}۔ کل گاہک ${toWords(data.customers.length)}، کل بقایا ${toWords(totalDue())} روپے۔`;
+}
 function answerQuery(p){
   if(p.name){
     const c=findByName(p.name);
@@ -545,13 +627,8 @@ function answerQuery(p){
     speak(p.full?detailSpeech(c):summaryText(c));
     return;
   }
-  if(p.today){
-    const t=todayTotals();
-    speak(`آج ادھار ${toWords(t.d)} روپے، آج وصولی ${toWords(t.p)} روپے۔`);
-    return;
-  }
-  const due=data.customers.reduce((s,c)=>{const b=balance(c);return b>0?s+b:s},0);
-  speak(`کل بقایا ${toWords(due)} روپے، کل ${toWords(data.customers.length)} گاہک۔`);
+  if(p.today){speak(dashboardSpeech());return}
+  speak(`کل بقایا ${toWords(totalDue())} روپے، کل ${toWords(data.customers.length)} گاہک۔`);
 }
 let tt;
 function toast(s){
@@ -572,19 +649,30 @@ function avatarBox(c){
   const inner=c.photo?`<img src="${c.photo}" alt="">`:esc(c.name.charAt(0));
   return `<div class="av" style="background:${c.photo?'#ddd':colorOf(c.name)}">${inner}</div>`;
 }
-function renderTotals(){
-  const due=data.customers.reduce((s,c)=>{const b=balance(c);return b>0?s+b:s},0);
-  $('totalDue').textContent=money(due);
-  $('customerCount').textContent=data.customers.length;
+const tile=(l,v,c)=>`<div class="tile ${c}"><div class="tl">${l}</div><div class="tv">${v}</div></div>`;
+function renderTiles(){
+  const t=dayTotals(dayKey(0));
+  $('tiles').innerHTML=[
+    tile('آج کا ادھار',money(t.d),'debt'),
+    tile('آج کی وصولی',money(t.p),'pay'),
+    tile('آج کا خرچ',money(t.x),'exp'),
+    tile('آج کا منافع',money(t.profit),t.profit>=0?'pay':'debt'),
+    tile('کل گاہک',String(data.customers.length),''),
+    tile('کل بقایا',money(totalDue()),'debt')
+  ].join('');
 }
-function renderBackupNote(){
-  const last=localStorage.getItem(BK_KEY);
-  const hasData=data.customers.some(c=>c.transactions.length);
-  const old=!last||(Date.now()-new Date(last).getTime())>7*864e5;
-  if(hasData&&old){
-    $('bkNote').classList.remove('hidden');
-    $('bkText').textContent=last?`آخری بیک اپ: ${new Date(last).toLocaleDateString('ur-PK')}۔ ہفتہ گزر گیا، نیا بیک اپ لیں۔`:'ابھی تک کوئی بیک اپ نہیں لیا گیا۔ ابھی لے لیں۔';
-  }else $('bkNote').classList.add('hidden');
+function renderChart(){
+  const days=[];
+  for(let o=-6;o<=0;o++){const k=dayKey(o);days.push({k,...dayTotals(k)})}
+  const max=Math.max(1,...days.map(x=>Math.max(x.d,x.p,x.x)));
+  const h=v=>v>0?Math.max(3,Math.round(v/max*125)):2;
+  $('chart').innerHTML=days.map(x=>
+    `<div class="col"><div class="bars">`+
+    `<div class="bar debt" style="height:${h(x.d)}px" title="ادھار ${money(x.d)}"></div>`+
+    `<div class="bar pay" style="height:${h(x.p)}px" title="وصولی ${money(x.p)}"></div>`+
+    `<div class="bar exp" style="height:${h(x.x)}px" title="خرچ ${money(x.x)}"></div>`+
+    `</div><div class="dl">${dayLabel(x.k).split(' ').slice(0,2).join(' ')}</div></div>`
+  ).join('');
 }
 function renderAreas(){
   const sel=$('areaFilter');
@@ -602,11 +690,11 @@ function renderList(){
   $('list').innerHTML=list.length?list.map(c=>{
     const b=balance(c);
     const tag=b>0?'<span class="badge">بقایا</span>':b===0?'<span class="badge">صاف</span>':'<span class="badge">اضافی</span>';
-    const cls=b>0?'due':b===0?'small':'ok';
+    const cls=b>0?'due':b===0?'':'ok';
     return `<div class="cust">${avatarBox(c)}<div class="info"><strong>${c.fav?'⭐ ':''}${esc(c.name)}${tag}</strong><span class="muted">${c.area?esc(c.area)+' • ':''}${c.transactions.length} اندراج</span></div>`+
       `<div class="bal ${cls}">${money(Math.abs(b))}</div>`+
-      `<button class="sec" data-act="open" data-id="${c.id}">کھولیں</button>`+
-      `<button class="sec" data-act="speak" data-id="${c.id}">🔊</button></div>`;
+      `<button class="ghost" data-act="open" data-id="${c.id}">کھولیں</button>`+
+      `<button class="ghost" data-act="speak" data-id="${c.id}">🔊</button></div>`;
   }).join(''):`<p class="muted">${data.customers.length?'کوئی گاہک نہیں ملا':'ابھی کوئی گاہک شامل نہیں'}</p>`;
 }
 function renderDetail(){
@@ -617,7 +705,7 @@ function renderDetail(){
   $('dName').textContent=c.name;
   const b=balance(c);
   $('dBal').textContent=(b<0?'اضافی جمع: ':'بقایا: ')+money(Math.abs(b));
-  $('dBal').className='amount '+(b>0?'due':b<0?'ok':'');
+  $('dBal').className='bal '+(b>0?'due':b<0?'ok':'');
   $('favBtn').textContent=c.fav?'⭐ پسندیدہ ہے':'☆ پسندیدہ بنائیں';
   const rows=sortedTx(c).map((t,i)=>
     `<div class="entry"><span class="num">${i+1}</span><div class="info"><strong>${t.type==='debt'?'ادھار':'وصولی'}${t.note?' — '+esc(t.note):''}</strong><span class="muted">${dayLabel(t.day)}</span></div>`+
@@ -625,41 +713,73 @@ function renderDetail(){
   ).join('');
   $('dTx').innerHTML=rows||'<p class="muted">ابھی کوئی اندراج نہیں</p>';
 }
-function renderToday(){
-  const t=todayTotals();
-  $('todayBox').textContent=`آج ادھار: ${money(t.d)}، آج وصولی: ${money(t.p)}`;
+function renderExpenses(){
+  const list=data.expenses.slice().sort((a,b)=>b.day.localeCompare(a.day)||b.created.localeCompare(a.created)).slice(0,15);
+  $('expList').innerHTML=list.length?list.map((x,i)=>
+    `<div class="entry"><span class="num">${i+1}</span><div class="info"><strong>خرچ${x.note?' — '+esc(x.note):''}</strong><span class="muted">${dayLabel(x.day)}</span></div>`+
+    `<div class="bal due">−${money(x.amount)}</div><button class="red" data-act="delExp" data-id="${x.id}">🗑</button></div>`
+  ).join(''):'<p class="muted">ابھی کوئی خرچ درج نہیں</p>';
+}
+function renderBackupNote(){
+  const last=localStorage.getItem(BK_KEY);
+  const hasData=data.customers.some(c=>c.transactions.length)||data.expenses.length;
+  const old=!last||(Date.now()-new Date(last).getTime())>7*864e5;
+  if(hasData&&old){
+    $('bkNote')&&$('bkNote').classList.remove('hidden');
+  }
 }
 function renderAll(){
-  renderTotals();
-  renderBackupNote();
+  renderTiles();
+  renderChart();
   renderAreas();
   renderList();
   renderDetail();
-  renderToday();
+  renderExpenses();
+  renderBackupNote();
 }
 
-/* ===================== VOICE CONFIRM ===================== */
+/* ===================== CONFIRM CARD ===================== */
+function renderSimilarChips(name){
+  const exact=findByName(name);
+  const sim=exact?[]:similar(name);
+  return (exact?`<span class="muted">موجودہ کھاتہ</span>`:'')+sim.map(c=>`<button class="chip" data-act="pickName" data-name="${esc(c.name)}">یہ ہیں: ${esc(c.name)}</button>`).join('');
+}
 function renderConfirm(){
   if(!pending)return;
+  if(pending.kind==='expense'){
+    const x=pending.expense;
+    $('cGroups').innerHTML=`<div class="group"><strong>🧾 خرچ</strong>`+
+      `<div class="entry"><div class="info"><strong>${x.note?esc(x.note):'خرچ'}</strong><span class="muted">${dayLabel(x.day)}</span></div>`+
+      `<input class="amt" type="number" inputmode="numeric" data-xamt="1" value="${x.amount||''}"></div></div>`;
+    return;
+  }
   $('cGroups').innerHTML=pending.groups.map((g,gi)=>{
-    const sim=findByName(g.name)?[]:similar(g.name);
-    const exact=findByName(g.name);
     const rows=g.entries.map((e,i)=>
-      `<div class="entry"><span class="num">${i+1}</span><div class="info"><strong>${e.note?esc(e.note):'اندراج'}</strong><span class="muted">${e.day?dayLabel(e.day):''}</span></div>`+
-      `<button class="sec" data-act="flip" data-g="${gi}" data-i="${i}">${e.type==='debt'?'ادھار':'وصولی'} ↔</button>`+
-      `<div class="bal">${money(e.amount)}</div><button class="red" data-act="rmEntry" data-g="${gi}" data-i="${i}">✖</button></div>`).join('')||'<p class="muted">کوئی اندراج نہیں</p>';
+      `<div class="entry"><span class="num">${i+1}</span>`+
+      `<div class="info"><strong>${dayLabel(e.day)}</strong><span class="muted">${e.note?esc(e.note):''}</span></div>`+
+      `<button class="ghost" data-act="flip" data-g="${gi}" data-i="${i}">${e.type==='debt'?'ادھار':'وصولی'} ↔</button>`+
+      `<input class="amt" type="number" inputmode="numeric" data-gamt="${gi}" data-i="${i}" value="${e.amount||''}">`+
+      `<button class="red" data-act="rmEntry" data-g="${gi}" data-i="${i}">✖</button></div>`
+    ).join('')||'<p class="muted">کوئی اندراج نہیں</p>';
     return `<div class="group"><label>گاہک ${gi+1} کا نام</label>`+
       `<input data-gname="${gi}" value="${esc(g.name)}" autocomplete="off">`+
-      `<div class="chips">${exact?`<span class="muted">موجودہ کھاتہ</span>`:''}${sim.map(c=>`<button data-act="pickName" data-g="${gi}" data-name="${esc(c.name)}">یہ ہیں: ${esc(c.name)}</button>`).join('')}</div>`+
-      rows+'</div>';
+      `<div class="chips">${renderSimilarChips(g.name)}</div>`+rows+`</div>`;
   }).join('');
 }
 function showConfirm(p){
-  pending={groups:p.groups.map(g=>({name:g.name,entries:g.entries.map(e=>({...e}))}))};
+  pending={kind:'entry',groups:p.groups.map(g=>({name:g.name,entries:g.entries.map(e=>({...e}))}))};
   $('confirm').classList.remove('hidden');
   renderConfirm();
   $('mic').textContent='🎙️ ہاں یا نہیں بولیں';
   speak(confirmSpeech(pending.groups));
+  $('confirm').scrollIntoView({behavior:'smooth'});
+}
+function showExpenseConfirm(x){
+  pending={kind:'expense',expense:{amount:x.amount,day:x.day,note:x.note||''}};
+  $('confirm').classList.remove('hidden');
+  renderConfirm();
+  $('mic').textContent='🎙️ ہاں یا نہیں بولیں';
+  speak(`خرچ۔ ${dayLabel(pending.expense.day,true)}۔ ${x.amount>0?toWords(x.amount)+' روپے':'رقم واضح نہیں'}۔ ہاں کہیں تو محفوظ ہوگا، نہیں کہیں تو منسوخ۔`);
   $('confirm').scrollIntoView({behavior:'smooth'});
 }
 function closeConfirm(){
@@ -671,37 +791,73 @@ function closeConfirm(){
 }
 function confirmSave(){
   if(!pending)return;
-  const bad=pending.groups.find(g=>!clean(g.name));
-  if(bad){toast('ہر گاہک کا نام لکھیں');return}
-  const done=addGroups(pending.groups);
-  if(!done)return;
-  const names=pending.groups.map(g=>g.name).join('، ');
+  if(pending.kind==='expense'){
+    const x=pending.expense;
+    const amt=Math.round(Number(x.amount)||0);
+    if(!(amt>0)){toast('خرچ کی رقم لکھیں');return}
+    const txt=`محفوظ ہو گیا۔ خرچ ${dayLabel(x.day,true)}، ${toWords(amt)} روپے۔`;
+    if(addExpense(amt,x.note,x.day)){closeConfirm();speak(txt)}
+    return;
+  }
+  if(pending.groups.some(g=>!clean(g.name))){toast('ہر گاہک کا نام لکھیں');return}
+  const groups=pending.groups
+    .map(g=>({name:clean(g.name),entries:g.entries.filter(e=>Math.round(e.amount)>0).map(e=>({...e,amount:Math.round(e.amount)}))}))
+    .filter(g=>g.entries.length);
+  if(!groups.length){toast('رقم درست لکھیں');return}
+  if(!addGroups(groups))return;
+  const first=findByName(groups[0].name);
+  const txt=`محفوظ ہو گیا۔ ${groups.map(g=>g.name).join('، ')}۔ ${first?balanceText(first):''}`;
   closeConfirm();
-  const first=findByName(pending.groups[0]?.name||'');
-  speak(`محفوظ ہو گیا۔ ${names}۔ ${first?balanceText(first):''}`);
+  speak(txt);
 }
 function handleParsed(p,heard){
   $('heard').textContent='آپ نے کہا: '+heard;
   $('heard').classList.remove('hidden');
   if(p.intent==='query')return answerQuery(p);
-  if(!p.groups.length){speak('کوئی اندراج سمجھ نہیں آیا، دوبارہ بولیں یا دستی لکھیں');return}
+  if(p.intent==='expense')return showExpenseConfirm(p.entries[0]);
+  if(!p.groups.length){speak('کوئی اندراج سمجھ نہیں آیا، دوبارہ بولیں یا نمبر پیڈ سے لکھیں');return}
   const allKnown=p.groups.every(g=>g.name&&findByName(g.name)&&g.entries.every(e=>e.amount>0));
   if($('autoSave').checked&&allKnown){
     const done=addGroups(p.groups);
     if(done){
-      closeConfirm();
-      speak(`محفوظ ہو گیا۔ ${confirmSpeech(p.groups).replace(' ہاں کہیں تو محفوظ ہوگا، نہیں کہیں تو منسوخ۔','')}`);
+      const said=confirmSpeech(p.groups).replace(' ہاں کہیں تو محفوظ ہوگا، نہیں کہیں تو منسوخ۔','');
+      speak(`محفوظ ہو گیا۔ ${said}`);
     }
     return;
   }
   showConfirm(p);
 }
-/* Voice answer while the confirm card is open */
 function handleYesNo(alts){
   const txt=alts.join(' ');
-  if(NO.some(w=>txt.includes(w))){speak('ٹھیک ہے، منسوخ کر دیا');closeConfirm();return true}
+  if(NO.some(w=>txt.includes(w))){closeConfirm();speak('ٹھیک ہے، منسوخ کر دیا');return true}
   if(YES.some(w=>txt.includes(w))){confirmSave();return true}
   return false;
+}
+
+/* ===================== NUMBER PAD (works offline) ===================== */
+function openPad(type){
+  padState={type:type||'debt',amount:''};
+  $('pName').value='';
+  $('pNote').value='';
+  $('pChips').innerHTML=data.customers.slice(0,12).map(c=>`<button class="chip" data-act="padName" data-name="${esc(c.name)}">${esc(c.name)}</button>`).join('');
+  $('padTitle').textContent=type==='expense'?'خرچ درج کریں':'نیا اندراج';
+  renderPad();
+  $('pad').classList.remove('hidden');
+}
+function renderPad(){
+  toggleGroup('pType',padState.type);
+  $('pDisp').textContent=padState.amount?Number(padState.amount).toLocaleString('en-PK'):'0';
+  $('pNameRow').classList.toggle('hidden',padState.type==='expense');
+}
+function closePad(){$('pad').classList.add('hidden');padState=null}
+function padSave(){
+  const amt=Math.round(Number(padState.amount));
+  if(!(amt>0)){toast('رقم لکھیں');return}
+  if(padState.type==='expense'){
+    if(addExpense(amt,$('pNote').value,dayKey(0)))closePad();
+    return;
+  }
+  if(addGroups([{name:$('pName').value,entries:[{type:padState.type,amount:amt,note:$('pNote').value,day:dayKey(0)}]}]))closePad();
 }
 
 /* ===================== VOICE INPUT ===================== */
@@ -719,12 +875,12 @@ if(SR){
     if(pending&&handleYesNo(alts)){$('status').textContent='';return}
     const ctx={names:data.customers.map(c=>c.name)};
     const parsed=alts.map(a=>({a,p:parseSpoken(a,ctx)}));
-    const pick=parsed.find(x=>x.p.intent==='query')||parsed.find(x=>x.p.groups&&x.p.groups.length)||parsed[0];
+    const pick=parsed.find(x=>x.p.intent==='query')||parsed.find(x=>x.p.intent==='expense')||parsed.find(x=>x.p.groups&&x.p.groups.length)||parsed[0];
     $('status').textContent='';
     handleParsed(pick.p,alts[0]||'');
   };
   rec.onerror=e=>{
-    $('status').textContent=e.error==='no-speech'?'کچھ سنائی نہیں دیا، دوبارہ دبائیں':'وائس مسئلہ: '+e.error+'۔ انٹرنیٹ اور مائیک کی اجازت چیک کریں، یا دستی اندراج کریں۔';
+    $('status').textContent=e.error==='no-speech'?'کچھ سنائی نہیں دیا، دوبارہ دبائیں':'آواز کا مسئلہ ('+e.error+')۔ انٹرنیٹ چیک کریں، یا نمبر پیڈ استعمال کریں۔';
   };
   rec.onend=()=>{mic.disabled=false;mic.textContent=pending?'🎙️ ہاں یا نہیں بولیں':'🎙️ بولنے کے لیے دبائیں'};
   mic.onclick=()=>{
@@ -740,13 +896,22 @@ if(SR){
   };
 }else{
   mic.disabled=true;
-  $('status').textContent='اس براؤزر میں آواز کی سہولت نہیں۔ Android پر Chrome استعمال کریں، یا دستی اندراج کریں۔';
+  $('status').textContent='اس براؤزر میں آواز کی سہولت نہیں۔ نمبر پیڈ استعمال کریں۔';
 }
 
 /* ===================== EVENTS ===================== */
 document.addEventListener('click',e=>{
   const el=e.target.closest('button');
   if(!el)return;
+  if(el.closest('#padKeys')&&padState){
+    const k=el.dataset.k;
+    if(k==='C')padState.amount='';
+    else if(k==='⌫')padState.amount=padState.amount.slice(0,-1);
+    else if(padState.amount.length<9)padState.amount+=k;
+    renderPad();
+    return;
+  }
+  if(el.closest('#pType')&&padState){padState.type=el.dataset.type;renderPad();return}
   if(el.closest('#mType')){mType=el.dataset.type;toggleGroup('mType',mType);return}
   const a=el.dataset.act;
   if(!a)return;
@@ -754,18 +919,28 @@ document.addEventListener('click',e=>{
   else if(a==='speak'){const c=byId(el.dataset.id||openId);if(c)speak(summaryText(c))}
   else if(a==='detailSpeak'){const c=byId(openId);if(c)speak(detailSpeech(c))}
   else if(a==='pickName'){
-    if(pending&&pending.groups[Number(el.dataset.g)]){pending.groups[Number(el.dataset.g)].name=el.dataset.name;renderConfirm()}
+    if(pending&&pending.kind==='entry'){
+      const g=pending.groups[Number(el.dataset.g)];
+      if(g)g.name=el.dataset.name;
+      renderConfirm();
+    }
   }
+  else if(a==='padName'){$('pName').value=el.dataset.name}
   else if(a==='flip'){
-    if(pending){
-      const e=pending.groups[Number(el.dataset.g)]?.entries[Number(el.dataset.i)];
-      if(e){e.type=e.type==='debt'?'payment':'debt';renderConfirm()}
+    if(pending&&pending.kind==='entry'){
+      const en=pending.groups[Number(el.dataset.g)]?.entries[Number(el.dataset.i)];
+      if(en){en.type=en.type==='debt'?'payment':'debt';renderConfirm()}
     }
   }
   else if(a==='rmEntry'){
-    if(pending){
+    if(pending&&pending.kind==='entry'){
       const g=pending.groups[Number(el.dataset.g)];
-      if(g){g.entries.splice(Number(el.dataset.i),1);if(!g.entries.length)pending.groups.splice(Number(el.dataset.g),1);renderConfirm();if(!pending.groups.length)closeConfirm()}
+      if(g){
+        g.entries.splice(Number(el.dataset.i),1);
+        if(!g.entries.length)pending.groups.splice(Number(el.dataset.g),1);
+        if(!pending.groups.length){closeConfirm();return}
+        renderConfirm();
+      }
     }
   }
   else if(a==='quick'){
@@ -773,10 +948,12 @@ document.addEventListener('click',e=>{
     if(!c)return;
     const amt=Math.round(Number($('qAmt').value));
     if(!(amt>0)){toast('درست رقم لکھیں');return}
-    addEntries(c.name,[{type:el.dataset.type,amount:amt,note:$('qNote').value,day:dayKey(0)}]);
-    persist();
-    $('qAmt').value='';$('qNote').value='';
-    renderAll();
+    if(addGroups([{name:c.name,entries:[{type:el.dataset.type,amount:amt,note:$('qNote').value,day:dayKey(0)}]}])){
+      $('qAmt').value='';$('qNote').value='';
+    }
+  }
+  else if(a==='delExp'){
+    if(confirm('یہ خرچ حذف کریں؟')){data.expenses=data.expenses.filter(x=>x.id!==el.dataset.id);commit()}
   }
   else if(a==='photo')$('photoIn').click();
   else if(a==='fav'){const c=byId(openId);if(c){c.fav=!c.fav;commit()}}
@@ -820,10 +997,14 @@ document.addEventListener('click',e=>{
   }
 });
 document.addEventListener('input',e=>{
-  if(e.target.dataset&&e.target.dataset.gname!==undefined&&pending){
-    const g=pending.groups[Number(e.target.dataset.gname)];
-    if(g)g.name=clean(e.target.value);
+  const d=e.target.dataset;
+  if(!pending)return;
+  if(pending.kind==='expense'){
+    if(d.xamt!==undefined)pending.expense.amount=Math.round(Number(e.target.value)||0);
+    return;
   }
+  if(d.gname!==undefined){const g=pending.groups[Number(d.gname)];if(g)g.name=clean(e.target.value)}
+  if(d.gamt!==undefined){const en=pending.groups[Number(d.gamt)]?.entries[Number(d.i)];if(en)en.amount=Math.round(Number(e.target.value)||0)}
 });
 function fillDetailFields(){
   const c=byId(openId);
@@ -832,21 +1013,53 @@ function fillDetailFields(){
   $('dPhone').value=c.phone;
 }
 
+$('dashSpeak').onclick=()=>speak(dashboardSpeech());
+$('openPad').onclick=()=>openPad('debt');
+$('expAdd').onclick=()=>openPad('expense');
+$('padSave').onclick=padSave;
+$('padCancel').onclick=closePad;
+$('padClose').onclick=closePad;
 $('cSave').onclick=confirmSave;
 $('cCancel').onclick=()=>{closeConfirm();toast('منسوخ ہو گیا')};
+$('search').oninput=renderList;
+$('areaFilter').onchange=renderList;
+$('closeDetail').onclick=()=>{openId=null;renderDetail()};
+$('undoBtn').onclick=undoLast;
 
-$('mSave').onclick=()=>{
-  const r=addGroups([{name:$('mName').value,entries:[{type:mType,amount:Math.round(Number($('mAmount').value)),note:$('mNote').value,day:dayKey(0)}]}]);
-  if(!r)return;
-  ['mName','mAmount','mNote'].forEach(id=>$(id).value='');
-  toast('لین دین محفوظ ہو گیا');
+$('autoSave').checked=localStorage.getItem(AUTO_KEY)==='1';
+$('autoSave').onchange=()=>localStorage.setItem(AUTO_KEY,$('autoSave').checked?'1':'0');
+
+function exportBackup(){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='voice-khata-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  localStorage.setItem(BK_KEY,new Date().toISOString());
+  toast('بیک اپ تیار ہو گیا۔ فائل کو محفوظ جگہ رکھیں۔');
+}
+$('exportBtn').onclick=exportBackup;
+$('importBtn').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=e=>{
+  const f=e.target.files[0];
+  e.target.value='';
+  if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    let s=null;
+    try{s=sanitize(JSON.parse(r.result))}catch(err){}
+    if(!s){toast('یہ درست وائس کھاتہ بیک اپ نہیں ہے');return}
+    if(!confirm(`بیک اپ میں ${s.customers.length} گاہک ہیں۔ موجودہ ڈیٹا کی جگہ یہ بیک اپ بحال کریں؟`))return;
+    data=s;
+    openId=null;
+    commit();
+    toast('بیک اپ بحال ہو گیا');
+  };
+  r.readAsText(f);
 };
-
-$('todaySpeak').onclick=()=>{
-  const t=todayTotals();
-  speak(`آج ادھار ${toWords(t.d)} روپے، آج وصولی ${toWords(t.p)} روپے۔`);
-};
-
 $('photoIn').onchange=e=>{
   const f=e.target.files[0];
   e.target.value='';
@@ -870,49 +1083,7 @@ $('photoIn').onchange=e=>{
   r.readAsDataURL(f);
 };
 
-$('search').oninput=renderList;
-$('areaFilter').onchange=renderList;
-$('closeDetail').onclick=()=>{openId=null;renderDetail()};
-$('undoBtn').onclick=undoLast;
-
-$('autoSave').checked=localStorage.getItem(AUTO_KEY)==='1';
-$('autoSave').onchange=()=>localStorage.setItem(AUTO_KEY,$('autoSave').checked?'1':'0');
-
-function exportBackup(){
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='voice-khata-backup-'+new Date().toISOString().slice(0,10)+'.json';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
-  localStorage.setItem(BK_KEY,new Date().toISOString());
-  renderBackupNote();
-  toast('بیک اپ تیار ہو گیا۔ فائل کو محفوظ جگہ رکھیں۔');
-}
-$('exportBtn').onclick=exportBackup;
-$('bkNow').onclick=exportBackup;
-$('importBtn').onclick=()=>$('fileInput').click();
-$('fileInput').onchange=e=>{
-  const f=e.target.files[0];
-  e.target.value='';
-  if(!f)return;
-  const r=new FileReader();
-  r.onload=()=>{
-    let s=null;
-    try{s=sanitize(JSON.parse(r.result))}catch(err){}
-    if(!s){toast('یہ درست وائس کھاتہ بیک اپ نہیں ہے');return}
-    if(!confirm(`بیک اپ میں ${s.customers.length} گاہک ہیں۔ موجودہ ڈیٹا کی جگہ یہ بیک اپ بحال کریں؟`))return;
-    data=s;
-    openId=null;
-    commit();
-    toast('بیک اپ بحال ہو گیا');
-  };
-  r.readAsText(f);
-};
-
-/* Install button: Chrome offers it only when the app meets install rules */
+/* Install button: shown when Chrome allows the app to be installed */
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{
   e.preventDefault();
